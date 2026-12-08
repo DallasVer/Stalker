@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<string id="car_use">
+		<text>Открыть дверь ($$ACTION_USE$$)</text>
+		<text_c>$$ACTION_USE$$ Открыть дверь</text_c>
+	</string>
+</string_table>

@@ -1,0 +1,470 @@
+<?xml version='1.0' encoding='utf-8'?>
+<string_table>
+   <string id="lang_cze">
+        <text>Čeština</text>
+    </string>
+    <string id="lang_eng">
+        <text>English</text>
+    </string>
+    <string id="lang_fra">
+        <text>Français</text>
+    </string>
+    <string id="lang_ger">
+        <text>Deutsch</text>
+    </string>
+    <string id="lang_ita">
+        <text>Italiano</text>
+    </string>
+    <string id="lang_jpn">
+        <text>日本語 </text>
+    </string>
+    <string id="lang_pol">
+        <text>Polski</text>
+    </string>
+    <string id="lang_rus">
+        <text>Русский</text>
+    </string>
+    <string id="lang_spa">
+        <text>Español</text>
+    </string>
+    <string id="lang_ukr">
+        <text>Українська</text>
+    </string>
+	<string id="lang_kor">
+		<text>한국어 </text>
+	</string>
+	<string id="lang_zh_cn">
+		<text>简体中文 </text>
+	</string>
+	<string id="lang_zh_tw">
+		<text>繁體中文 </text>
+	</string>
+	<string id="ui_inv_health_utf8">
+		<text>Здоровье</text>
+	</string>
+
+	<string id="st_level_utf8">
+		<text>Уровень</text>
+	</string>
+
+	<string id="ui_inv_time_utf8">
+		<text>Время</text>
+	</string>
+
+	<string id="l01_escape_utf8">
+		<text>Кордон</text>
+	</string>
+
+	<string id="l02_garbage_utf8">
+		<text>Свалка</text>
+	</string>
+
+	<string id="l03_agroprom_utf8">
+		<text>НИИ Агропром</text>
+	</string>
+
+	<string id="l04_darkvalley_utf8">
+		<text>Темная Долина</text>
+	</string>
+
+	<string id="l05_bar_utf8">
+		<text>Бар</text>
+	</string>
+
+	<string id="l06_rostok_utf8">
+		<text>Дикая территория</text>
+	</string>
+
+	<string id="l07_military_utf8">
+		<text>Армейские склады</text>
+	</string>
+
+	<string id="l08_yantar_utf8">
+		<text>Янтарь</text>
+	</string>
+
+	<string id="l10_radar_utf8">
+		<text>Радар</text>
+	</string>
+
+	<string id="l11_pripyat_utf8">
+		<text>Припять</text>
+	</string>
+
+	<string id="l12_stancia_utf8">
+		<text>ЧАЭС</text>
+	</string>
+
+	<string id="l12_stancia_2_utf8">
+		<text>ЧАЭС</text>
+	</string>
+
+	<string id="ui_mainmenu_autosave_utf8">
+		<text>Автосохранение - </text>
+	</string>
+
+	<string id="ui_mainmenu_manualsave_utf8">
+		<text>Сохранение вручную - </text>
+	</string>
+
+	<string id="ui_mainmenu_quicksave_utf8">
+		<text>Быстрое сохранение - </text>
+	</string>
+
+	<string id="ui_mmenu_new_savegame_utf8">
+		<text>Новое сохранение</text>
+	</string>
+
+	<string id="ui_mmenu_no_savegames_utf8">
+		<text>Нет сохранений</text>
+	</string>
+
+	<string id="st_game_saved_utf8">
+		<text>игра сохранена</text>
+	</string>
+
+	<string id="st_loading_optimizing">
+		<text>Оптимизация</text>
+	</string>
+
+	<string id="st_loading_shaders">
+		<text>Загрузка шейдеров</text>
+	</string>
+
+	<string id="st_loading_geometry">
+		<text>Загрузка геометрии</text>
+	</string>
+
+	<string id="st_loading_spatial_db">
+		<text>Загрузка базы пространств</text>
+	</string>
+
+	<string id="st_loading_details">
+		<text>Загрузка детальных объектов</text>
+	</string>
+
+	<string id="st_loading_sectors_portals">
+		<text>Загрузка секторов и порталов</text>
+	</string>
+
+	<string id="st_opening_stream">
+		<text>Открытие потока</text>
+	</string>
+
+	<string id="st_loading_cform">
+		<text>Загрузка формы объектов</text>
+	</string>
+
+	<string id="st_prefetching_objects">
+		<text>Кэширование объектов</text>
+	</string>
+
+	<string id="st_creating_new_game">
+		<text>Создание новой игры</text>
+	</string>
+
+	<string id="st_loading_alife_simulator">
+		<text>Сервер: Загрузка симуляции жизни</text>
+	</string>
+
+	<string id="st_server_connecting">
+		<text>Сервер: Соединяемся</text>
+	</string>
+
+	<string id="st_client_synchronising">
+		<text>Клиент: Синхронизация</text>
+	</string>
+
+	<string id="st_loading_ai_objects">
+		<text>Загрузка ИИ объектов</text>
+	</string>
+
+	<string id="st_client_spawning">
+		<text>Клиент: Создание</text>
+	</string>
+
+	<string id="st_loading_textures">
+		<text>Загрузка текстур</text>
+	</string>
+
+	<string id="st_server_starting">
+		<text>Сервер: Старт</text>
+	</string>
+
+	<string id="st_loading_saved_game">
+		<text>Загрузка игры</text>
+	</string>
+
+	<string id="st_client_connecting_to">
+		<text>Клиент: Соединение с</text>
+	</string>
+
+	<string id="l03u_agr_underground_utf8">
+		<text>Подземелье НИИ Агропром</text>
+	</string>
+
+	<string id="l04u_labx18_utf8">
+		<text>Лаборатория X-18</text>
+	</string>
+
+	<string id="l08u_brainlab_utf8">
+		<text>Лаборатория X-16</text>
+	</string>
+
+	<string id="l10u_bunker_utf8">
+		<text>Лаборатория X-10</text>
+	</string>
+
+	<string id="l12u_sarcofag_utf8">
+		<text>Саркофаг</text>
+	</string>
+
+	<string id="l12u_control_monolith_utf8">
+		<text>Управление Монолитом</text>
+	</string>
+
+	<string id="st_save_game_start_utf8">
+		<text>начало игры</text>
+	</string>
+
+	<string id="tutorial_find_artefact_utf8">
+		<text>Найти артефакт</text>
+	</string>
+
+	<string id="tutorial_help_wounded_utf8">
+		<text>Забрать информацию у разведчика</text>
+	</string>
+
+	<string id="esc_help_wounded_from_raid_utf8">
+		<text>Узнать у Лиса о Стрелке</text>
+	</string>
+
+	<string id="esc_blockpost_case_to_trader_utf8">
+		<text>Украсть ящик с блокпоста</text>
+	</string>
+
+	<string id="esc_dinamit_to_volk_utf8">
+		<text>Уничтожить бандитов на АТП</text>
+	</string>
+
+	<string id="esc_defend_lager_utf8">
+		<text>Защитить лагерь новичков от наемников</text>
+	</string>
+
+	<string id="doctor_meet_utf8">
+		<text>КПК Проводника</text>
+	</string>
+
+	<string id="garbage_meet_stalker_utf8">
+		<text>Встретиться с Серым.</text>
+	</string>
+
+	<string id="gar_kill_boars_utf8">
+		<text>Помочь заставе Долга</text>
+	</string>
+
+	<string id="gar_help_dymon_utf8">
+		<text>Отбить рейд бандитов</text>
+	</string>
+
+	<string id="gar_car_graveyard_quest_utf8">
+		<text>Ответить на призыв о помощи</text>
+	</string>
+
+	<string id="agroprom_get_military_documents_utf8">
+		<text>Найти документы военных</text>
+	</string>
+
+	<string id="agr_meet_krot_band_utf8">
+		<text>Получить информацию о Стрелке</text>
+	</string>
+
+	<string id="agroprom_find_gunslinger_cache_utf8">
+		<text>Найти тайник группировки Стрелка</text>
+	</string>
+
+	<string id="agroprom_find_stalker_phantom_utf8">
+		<text>Найти Призрака</text>
+	</string>
+
+	<string id="agr_help_stalkers_utf8">
+		<text>Помочь сталкерам</text>
+	</string>
+
+	<string id="agr_help_krot_utf8">
+		<text>Спасти Крота</text>
+	</string>
+
+	<string id="agr_find_ghost_utf8">
+		<text>Узнать о судьбе Призрака</text>
+	</string>
+
+	<string id="val_come_to_trader_utf8">
+		<text>Выбраться через южные ворота</text>
+	</string>
+
+	<string id="val_prisoner_help_utf8">
+		<text>Спасти долговца</text>
+	</string>
+
+	<string id="val_captive_help_utf8">
+		<text>Отбить долговца</text>
+	</string>
+
+	<string id="dar_codedoor_1_utf8">
+		<text>Открыть кодовую дверь</text>
+	</string>
+
+	<string id="dar_codedoor_2_utf8">
+		<text>Открыть дверь в командный центр</text>
+	</string>
+
+	<string id="bar_darklab_documents_utf8">
+		<text>Найти документы в подземной лаборатории</text>
+	</string>
+
+	<string id="bar_resque_information_utf8">
+		<text>Встретиться с Кругловым</text>
+	</string>
+
+	<string id="bar_hunter_rifle_utf8">
+		<text>Найти фамильное ружье</text>
+	</string>
+
+	<string id="bar_crazy_veterans_quest_utf8">
+		<text>Уничтожить безумных ветеранов</text>
+	</string>
+
+	<string id="bar_dolg_svoboda_ambush_quest_utf8">
+		<text>Уничтожить наемников</text>
+	</string>
+
+	<string id="bar_x16_documents_utf8">
+		<text>Найти документы в лаборатории X16</text>
+	</string>
+
+	<string id="bar_radar_deactivate_utf8">
+		<text>Отключить Выжигатель Мозгов</text>
+	</string>
+
+	<string id="bar_resque_information_2_utf8">
+		<text>Вывести Круглова на Янтарь</text>
+	</string>
+
+	<string id="bar_dolg_community_quest_utf8">
+		<text>Вступление в группировку Долг</text>
+	</string>
+
+	<string id="bar_dolg_base_rules_utf8">
+		<text>Отметиться у начальника охраны Долга</text>
+	</string>
+
+	<string id="bar_darklab_documents2_utf8">
+		<text>Найти документы в Х-18</text>
+	</string>
+
+	<string id="yan_kill_brain_task_utf8">
+		<text>Отключить питание установки</text>
+	</string>
+
+	<string id="yan_find_scientist_utf8">
+		<text>Сделать замеры излучения</text>
+	</string>
+
+	<string id="yan_find_vasilyev_task_utf8">
+		<text>Проникнуть в лабораторию</text>
+	</string>
+
+	<string id="yan_find_ghost_task_utf8">
+		<text>Взять документы</text>
+	</string>
+
+	<string id="yan_provodnik_task_utf8">
+		<text>Встретиться с проводником</text>
+	</string>
+
+	<string id="yan_scientist_return_task_utf8">
+		<text>Поговорить с Сахаровым</text>
+	</string>
+
+	<string id="yan_kill_brain_task_2_utf8">
+		<text>Выбраться из лаборатории</text>
+	</string>
+
+	<string id="mil_kill_sniper_utf8">
+		<text>Убить снайпера на вышке</text>
+	</string>
+
+	<string id="mil_kill_lukash_utf8">
+		<text>Убить Лукаша</text>
+	</string>
+
+	<string id="mil_blockpost_job_utf8">
+		<text>Оказать помощь блокпосту Свободы Барьер</text>
+	</string>
+
+	<string id="mil_mad_job_utf8">
+		<text>Получить флешку у безумного снайпера</text>
+	</string>
+
+	<string id="mil_lukash_job_utf8">
+		<text>Уничтожить группу Долга</text>
+	</string>
+
+	<string id="mil_freedom_rg6_task_utf8">
+		<text>Достать Бульдог 6 у Свободы</text>
+	</string>
+
+	<string id="mil_courier_job_utf8">
+		<text>Разобраться со стукачом</text>
+	</string>
+
+	<string id="mil_hunters_task_utf8">
+		<text>Уничтожить кровососов в деревне</text>
+	</string>
+
+	<string id="mil_kill_controller_utf8">
+		<text>Убить кровососов</text>
+	</string>
+
+	<string id="sar_secret_lab_utf8">
+		<text>Секретная лаборатория</text>
+	</string>
+
+	<string id="sar_monolith_destroy_utf8">
+		<text>Загадка Монолита</text>
+	</string>
+
+	<string id="sar_monolith_utf8">
+		<text>Исполнитель желаний</text>
+	</string>
+
+	<string id="storyline_escape_eliminate_gunslinger_utf8">
+		<text>Убить Стрелка</text>
+	</string>
+
+	<string id="esc_trader_job_utf8">
+		<text>Работа на торговца</text>
+	</string>
+
+	<string id="pri_decoder_docs_conclusion_utf8">
+		<text>Тайник на Припяти</text>
+	</string>
+
+	<string id="deactivate_radar_now_utf8">
+		<text>Отключить установку</text>
+	</string>
+
+	<string id="cit_doctor_task_utf8">
+		<text>Тайник на Припяти.</text>
+	</string>
+
+	<string id="rad_get_to_aes_utf8">
+		<text>Найти вход в Саркофаг на ЧАЭС</text>
+	</string>
+
+	<string id="ui_modio_nomemory_utf8">
+		<text>Невозможно установить модификацию! Недостаточно свободного места.</text>
+	</string>
+
+</string_table>

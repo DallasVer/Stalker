@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<string id="crouch_tutorial">
+		<text>Чтобы присесть, нажмите $$ACTION_crouch$$. Чтобы присесть ниже, удерживайте $$ACTION_crouch$$</text>
+		<text_c>Для того, чтобы присесть, нажмите $$ACTION_crouch$$. Чтобы присесть низко, нажмите $$ACTION_crouch$$ + $$ACTION_run_or_lie_down$$</text_c>
+	</string>
+	<string id="legend_ui_talk_reply">
+		<text>$$ACTION_UI_ACCEPT$$ Поговорить</text>
+	</string>
+</string_table>

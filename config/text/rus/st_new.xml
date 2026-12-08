@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	
+	<string id="ui_mm_autoaim_enable ">
+		<text>Помощь в прицеливании включена</text>
+	</string>
+
+	<string id="ui_mm_autoaim_enabletracking ">
+		<text>Отслеживание помощи в прицеливании включено</text>
+	</string>
+
+	<string id="ui_mm_autoaim_strength ">
+		<text>Эффективность помощи в прицеливании</text>
+	</string>
+
+	<string id="ui_mm_gyroscope_enable">
+		<text>Гироскоп включен</text>
+		<text_ps4>Датчик движения включен</text_ps4>
+	</string>
+	<string id="ui_mm_gyroscope_sens_h">
+		<text>Горизонтальная чувствительность гироскопа</text>
+		<text_ps4>Горизонтальная чувствительность датчика движения</text_ps4>
+	</string>
+	<string id="ui_mm_gyroscope_sens_v">
+		<text>Вертикальная чувствительность гироскопа</text>
+		<text_ps4>Вертикальная чувствительность датчика движения</text_ps4>
+	</string>
+	<string id="ui_mm_gyro_smoothing">
+		<text>Включить сглаживание гироскопа</text>
+		<text_ps4>Включить сглаживание датчика движения</text_ps4>
+	</string>
+	<string id="ui_mm_gyro_onlyaim">
+		<text>Включать гироскоп только во время прицеливания</text>
+		<text_ps4>Включать датчик движения только во время прицеливания</text_ps4>
+	</string>
+	<string id="ui_mm_gyro_smooth_threshold2">
+		<text>Стабилизация гироскопа</text>
+		<text_ps4>Стабилизация датчика движения</text_ps4>
+	</string>
+	<string id="ui_mm_gyro_invertH">
+		<text>Инвертировать горизонтальную ось гироскопа</text>
+		<text_ps4>Инвертировать горизонтальную ось датчика движения</text_ps4>
+	</string>
+	<string id="ui_mm_gyro_invertV">
+		<text>Инвертировать вертикальную ось гироскопа</text>
+		<text_ps4>Инвертировать вертикальную ось датчика движения</text_ps4>
+	</string>
+
+
+	<string id="st_display_mode_windowed_borderless">
+		<text>Без рамок</text>
+	</string>
+
+	<string id="press_any_key_to_continue_PS4">
+		<text>Чтобы играть, нажмите любую кнопку </text>
+	</string>
+
+	<string id="ui_mm_mblur_pwr">
+		<text>Размытие в движении</text>
+	</string>
+
+	<string id="ui_eula_ps_tech_req">
+		<text>Любой товар, приобретенный во внутриигровом магазине, будет являться покупкой у компании Sony Interactive Entertainment Network Europe Limited (“SIENE”) и подчиняться Условиям предоставления услуг PlayStation™Network, с которыми можно ознакомиться в PlayStation®Store. Пожалуйста, ознакомьтесь с правами использования - они могут быть различными для разных продуктов. Если не указано иное, товар в любом внутриигровом магазине имеет ту же возрастную категорию, что и игра.</text>
+		<text_US>Purchase and use of items are subject to the Network Terms of Service and User Agreement. This online service has been sublicensed to you by Sony Interactive Entertainment America.</text_US>
+	</string>
+
+	<string id="ui_elua_disclamer">
+		<text>Это консольная версия «S.T.A.L.K.E.R.: Тень Чернобыля».\n \n В мире Зоны время остановилось в момент катастрофы на ЧАЭС. Хотя мы и обновили некоторые элементы, отдельные аспекты, которые сегодня могут казаться нам противоречивыми, остались неизменными ради сохранения аутентичности и атмосферы игры.\n Важно подчеркнуть, что в игре есть составляющие, которые могут не совпадать с нашими сегодняшними взглядам и ценностями. Однако эти неизменные элементы — часть наследия игры, и мы решили оставить их такими, какими они были созданы изначально.\n \n Любые отсылки, содержащиеся в игре, служат для усиления атмосферы и дают исторический контекст творческому произведению. Мы надеемся, что в примете Зону с ее тайнами, как и многие сталкеры до вас.\n \n</text>
+		<text_ps5>Это версия S.T.A.L.K.E.R.: Shadow of Chornobyl для консоли  PlayStation®5.\n \n В мире Зоны время остановилось в момент катастрофы на ЧАЭС. Хотя мы и обновили некоторые элементы, отдельные аспекты, которые сегодня могут казаться нам противоречивыми, остались неизменными ради сохранения аутентичности и атмосферы игры.\n Важно подчеркнуть, что в игре есть составляющие, которые могут не совпадать с нашими сегодняшними взглядам и ценностями. Однако эти неизменные элементы — часть наследия игры, и мы решили оставить их такими, какими они были созданы изначально.\n \n Любые отсылки, содержащиеся в игре, служат для усиления атмосферы и дают исторический контекст творческому произведению. Мы надеемся, что в примете Зону с ее тайнами, как и многие сталкеры до вас.\n \nУдачной Охоты!\n Команда GSC Game World\n</text_ps5>
+	</string>
+	<string id="ui_mm_goto_store">
+		<text>$$ACTION_UI_ACTION_2$$ В Microsoft Store</text>
+		<text_ps4>$$ACTION_UI_ACTION_2$$ Перейти в PlayStation®Store</text_ps4>
+		<text_nx64>$$ACTION_UI_ACTION_2$$ Перейти в буржуев, Nintendo eShop</text_nx64>
+	</string>
+
+	<string id="ui_mm_goto_store_pc">
+		<text>В МАГАЗИН</text>
+		<text_c>$$ACTION_UI_ACTION_2$$ В МАГАЗИН</text_c>
+	</string>
+
+	<string id="ui_modio_open">
+		<text>Открыть браузер</text>
+	</string>
+
+	<string id="ui_modio_loadorder">
+		<text>Порядок загрузки модов</text>
+	</string>
+
+	<string id="ui_modio_logout">
+		<text>Выйти из учетной записи</text>
+	</string>
+
+	<string id="ui_modio_email">
+		<text>Войдите в учетную запись или зарегистрируйтесь с эл. почтой.</text>
+	</string>
+
+	<string id="ui_modio_sendcode">
+		<text>Выслать код</text>
+	</string>
+
+	<string id="ui_modio_code">
+		<text>Проверьте свою почту и введите полученный код сюда. </text>
+	</string>
+
+	<string id="ui_modio_state">
+		<text>Состояние Mod.io</text>
+	</string>
+
+	<string id="ui_modio_state_ready">
+		<text>Готово к игре</text>
+	</string>
+
+	<string id="ui_modio_state_downloading">
+		<text>Загрузка мода</text>
+	</string>
+
+	<string id="ui_modio_state_updating">
+		<text>Обновление мода</text>
+	</string>
+
+	<string id="ui_modio_state_removing">
+		<text>Удаление мода</text>
+	</string>
+
+	<string id="ui_modio_user">
+		<text>Пользователь</text>
+	</string>
+
+	<string id="ui_modio_notlogged">
+		<text>Вы не вошли</text>
+	</string>
+
+	<string id="ui_modio_loadorder_automatic">
+		<text>авто</text>
+	</string>
+
+	<string id="ui_modio_loadorder_desc">
+		<text>Установите порядок загрузки модификаций, чтобы избежать перезаписи файлов.</text>
+	</string>
+
+	<string id="ui_mm_modmenu">
+		<text>Mod.io</text>
+	</string>
+
+	<string id="ui_modio_managerbusy">
+		<text>Невозможно начать игру! Менеджер Mod.io занят, подождите.</text>
+	</string>
+
+	<string id="ui_modio_nomemory">
+		<text>Невозможно установить модификацию! Недостаточно свободного места.</text>
+	</string>
+
+	<string id="ui_modio_report">
+		<text>Отправить отчет</text>
+	</string>
+
+	<string id="ui_modio_memory">
+		<text>Занято памяти:</text>
+	</string>
+
+	<string id="ui_terms_of_use">
+		<text>Условия эксплуатации </text>
+	</string>
+
+	<string id="legend_ui_modio_edit_order">
+		<text>$$ACTION_UI_ACTION_2$$  Изменить порядок загрузки</text>
+	</string>
+
+	<string id="legend_ui_modio_edit_order_pc">
+		<text>Нажмите, чтобы поменять порядок загрузки</text>
+	</string>
+
+	<string id="ui_modio_mod_name">
+		<text>Название мода:</text>
+	</string>
+
+	<string id="ui_modio_mod_order">
+		<text>Порядок:</text>
+	</string>
+
+	<string id="ui_mm_adaptive_trigger">
+		<text>Адаптивные триггеры</text>
+	</string>
+
+	<string id="ui_mm_controller_speaker_enable">
+		<text>Динамик</text>
+	</string>
+
+	<string id="ui_mm_controller_speaker_volume">
+		<text>Громкость динамика</text>
+	</string>
+
+	<string id="ui_mm_transfer_saves">
+		<text>Перенос сохранений</text>
+	</string>
+
+	<string id="ui_mm_enable_fsr">
+		<text>FSR включено</text>
+	</string>
+
+	<string id="ui_mm_enable_fsr_sharpen">
+		<text>ui_mm_enable_fsr_sharpen</text>
+	</string>
+
+	<string id="ui_mm_fsr_sharpeness">
+		<text>Резкость FSR</text>
+	</string>
+
+	<string id="ui_mm_enable_fsr_frame_generation">
+		<text>Генерация кадров FSR</text>
+	</string>
+
+	<string id="ui_mm_fsr_quality">
+		<text>ui_mm_fsr_quality</text>
+	</string>
+
+	<string id="st_dynamite">
+		<text>Динамит</text>
+	</string>
+	
+	<string id="ui_mm_modio_error">
+		<text>Произошла ошибка Mod.io, код:</text>
+	</string>
+	<string id="ui_mm_modio_error_space">
+		<text>Недостаточно памяти для установки модификации:</text>
+	</string>
+	<string id="ui_mm_modio_error_video">
+		<text>Внимание! Установленные модификации требуют большого объема видеопамяти. Игра может стать нестабильной.</text>
+	</string>
+
+	<string id="ui_mm_recommended_note">
+		<text>*Рекомендовано для экранов с переменной частотой обновления. В других случаях может приводить к разрыву изображения.</text>
+	</string>
+
+	<string id="ui_grass_distance">
+		<text>Расстояние отображения травы</text>
+	</string>
+
+</string_table>

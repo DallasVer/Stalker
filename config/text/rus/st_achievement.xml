@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<string id="st_sp_soc_achievement_new_1_name">
+		<text>Исследователь Зоны</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_1_desc">
+		<text>Ваш путь завершен.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_2_name">
+		<text>Мам, я в Зону. Шапку надел.</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_2_desc">
+		<text>Пройти игру на уровне сложности Новичок.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_3_name">
+		<text>Это Зона, братан</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_3_desc">
+		<text>Пройти игру на уровне сложности Сталкер.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_4_name">
+		<text>Мало, не почувствовал!</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_4_desc">
+		<text>Пройти игру на уровне сложности Ветеран или Мастер.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_5_name">
+		<text>Исполнитель желаний</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_5_desc">
+		<text>Получить то, на что заслуживаешь.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_6_name">
+		<text>Чудес не бывает</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_6_desc">
+		<text>Увидеть Монолит, но не поддаться его зову.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_7_name">
+		<text>Ты наконец-то очнулся</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_7_desc">
+		<text>Не думай — действуй!</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_8_name">
+		<text>Одиночки, но не одиноки</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_8_desc">
+		<text>Не позволить бандитам уничтожить группу Беса.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_9_name">
+		<text>Родная берлога</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_9_desc">
+		<text>Вы проникли в тайник Стрелка. Поиски продолжаются.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_10_name">
+		<text>Изучать и защищать</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_10_desc">
+		<text>Вам удалось спасти профессора Круглова и не дать Зоне погасить свет науки.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_11_name">
+		<text>Подопытный</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_11_desc">
+		<text>Поход на Янтарь того стоил. Теперь ваш мозг надёжно защищён!</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_12_name">
+		<text>Доспехи легенды </text>
+	</string>
+	<string id="st_sp_soc_achievement_new_12_desc">
+		<text>Найти костюм легендарного Призрака и почтить его память.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_13_name">
+		<text>Иди отсюда, Сталкер</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_13_desc">
+		<text>Проводник Зоны указал вам на следующую точку вашего путешествия.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_14_name">
+		<text>Своими следами</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_14_desc">
+		<text>Найти Доктора, который расскажет правду о вас.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_15_name">
+		<text>Стоик</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_15_desc">
+		<text>Декодер открыл для вас тайные двери Саркофага.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_16_name">
+		<text>Я почти уверен, что так и было</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_16_desc">
+		<text>В последний раз встретится с Сидоровичем.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_17_name">
+		<text>Тук-тук</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_17_desc">
+		<text>Это похоже на зацепку.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_18_name">
+		<text>Свобода против Долга </text>
+	</string>
+	<string id="st_sp_soc_achievement_new_18_desc">
+		<text>Выбрать сторону в этом конфликте.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_19_name">
+		<text>Сторожевой</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_19_desc">
+		<text>Это село вас когда-то приютило, и вы этого не забыли.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_20_name">
+		<text>Худший сталкер в Зоне</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_20_desc">
+		<text>В Зоне нет места сочувствию. Толик этот урок усвоил навсегда.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_21_name">
+		<text>Хороший старт</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_21_desc">
+		<text>Вы помогли Толику и спасли его. Кто знает, может и вас кто-то пожалеет?</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_22_name">
+		<text>Охотник за головами</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_22_desc">
+		<text>Даже в Зоне дезертирам нет покоя.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_23_name">
+		<text>Гладиатор</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_23_desc">
+		<text>Чемпион Арены.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_24_name">
+		<text>Закон и порядок</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_24_desc">
+		<text>Вы спасли Юрика и показали, что Зона — это не повод жить по праву сильного.
+</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_25_name">
+		<text>Код Дверинчи</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_25_desc">
+		<text>Никакие двери перед вами не устоят. Даже те, которые никуда не ведут.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_26_name">
+		<text>Оружие будущего</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_26_desc">
+		<text>Получить лучшее оружие Монолита.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_27_name">
+		<text>Сталкерская легенда</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_27_desc">
+		<text>Найти все обычные и редкие артефакты в Зоне.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_28_name">
+		<text>Опытный турист</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_28_desc">
+		<text>Комбинезон Туриста — ваш! Теперь можно и в поход, на аномалии посмотреть.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_29_name">
+		<text>Клыкастая броня</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_29_desc">
+		<text>Найти экзоскелет Клыка.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_30_name">
+		<text>Оружие Крота</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_30_desc">
+		<text>Стать обладателем уникального пистолета «Волкер» 9 x 18.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_31_name">
+		<text>Терминатор</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_31_desc">
+		<text>СПАС-14 нарезной теперь ваш. Чтобы все боялись и не насмехались!</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_32_name">
+		<text>Улыбка Марты</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_32_desc">
+		<text>Найти непревзойденную «Марту».</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_33_name">
+		<text>Чернобыльское сафари</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_33_desc">
+		<text>Убить хотя бы раз каждого из монстров Зоны.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_34_name">
+		<text>Сезон охоты</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_34_desc">
+		<text>Убить 250 мутантов.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_35_name">
+		<text>Убийца</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_35_desc">
+		<text>Убить 500 сталкеров.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_36_name">
+		<text>Гирлянда</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_36_desc">
+		<text>Заполнить все 5 слотов на поясе артефактами.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_37_name">
+		<text>Вот эту допью и всё, бросаю!</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_37_desc">
+		<text>Вы выпили 25 бутылок Козацкой. Надеемся, что в приятной компании.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_38_name">
+		<text>Батоновед</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_38_desc">
+		<text>Вы съели 25 батонов!</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_39_name">
+		<text>Человекоболт</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_39_desc">
+		<text>Умереть от 5 разных аномалий.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_40_name">
+		<text>Последний мамонт в Зоне</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_40_desc">
+		<text>Всего лишь за 800?</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_41_name">
+		<text>Встретиться с творцом</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_41_desc">
+		<text>Эх, хорошие были времена!</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_42_name">
+		<text>Твоё собачье дело</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_42_desc">
+		<text>Вы продали 20 собачьих хвостов.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_43_name">
+		<text>Выносливость — на максимум!</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_43_desc">
+		<text>Собрать все артефакты на выносливость и повесить их на пояс.</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_44_name">
+		<text>Вечеринка на пляже</text>
+	</string>
+	<string id="st_sp_soc_achievement_new_44_desc">
+		<text>Соберите все артефакты пляжной тематики. И не забудьте огоньки!</text>
+	</string>
+
+	<string id="st_sp_soc_achievement_new_45_name">
+		<text>Легенда Зоны </text>
+	</string>
+	<string id="st_sp_soc_achievement_new_45_desc">
+		<text>Войти в Зону и забрать оттуда всё.</text>
+	</string>
+
+	<string id="st_sp_achievement_state">
+		<text>Статус: </text>
+	</string>
+	<string id="st_sp_achievement_unlocked">
+		<text>Разблокировано</text>
+	</string>
+	<string id="st_sp_achievement_locked">
+		<text>Заблокировано</text>
+	</string>
+	<string id="st_sp_achievement_hidden">
+		<text>Скрыто</text>
+	</string>
+	<string id="st_sp_achievement_popup">
+		<text>Открыто испытание: </text>
+	</string>
+</string_table>
