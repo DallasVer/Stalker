@@ -1,0 +1,69 @@
+<w>
+	<main_dialog ui_scale_y_offset="5">
+		<background x="0" y="0" width="1024" height="768">
+			<auto_static x="0" y="0" width="1024" height="768" stretch="1">
+				<texture>ui\gray_alfa</texture>
+			</auto_static>
+		</background>
+		<dialog x="0" y="0" width="515" height="550" stretch="1">
+			<texture>ui_menu_options_dlg</texture>
+			<frame x="50" y="47" width="445" height="470">
+				<texture>ui_tablist_textbox</texture>		
+			</frame>
+			<cap_title x="0" y="7" width="350" height="4" stretch="1">
+				<text r="170" g="170" b="170" font="graffiti32" align="c">ui_elua_name</text>
+			</cap_title>
+				
+			<scroll_v x="56" y="52" width="438" height="460" right_ident="0" left_ident="0" top_indent="0" bottom_indent="0" vert_interval="20" always_show_scroll="0"/>
+
+			
+			<text_header_template x="0" y="0" width="428" height="24" complex_mode="1">
+				<text r="170" g="170" b="170" font="graffiti22" align="l">Text</text>
+			</text_header_template>
+			
+			<text_header2_template x="0" y="0" width="428" height="24" complex_mode="1">
+				<text r="170" g="170" b="170" font="graffiti19" align="l">Text</text>
+			</text_header2_template>
+			
+			<text_template x="0" y="0" width="428" height="24" complex_mode="1">
+				<text r="170" g="170" b="170" font="letterica16" align="l">Text</text>
+			</text_template>
+			
+			<text_point_template  x="0" y="0" width="428" height="24">
+				<point x="20" y="0" width="10" height="10" stretch="1">
+					<texture>ui_radio_d</texture>
+				</point>
+				<text_wrap x="35" y="0" width="393" height="24" complex_mode="1">
+					<text r="170" g="170" b="170" font="letterica16" align="l">Text</text>
+				</text_wrap>
+			</text_point_template>
+			
+			<text_ps4_eula x="0" y="0" width="428" height="24" complex_mode="1">
+				<text r="170" g="170" b="170" font="letterica16" align="l">ui_eula_ps_tech_req</text>
+			</text_ps4_eula>
+			
+		<btn_accept x="184" y="512" width="158" height="44" stretch="1">
+				<text font="letterica18" align="c" x="-8" y="0">ui_accept_eula</text>
+			<texture>ui_button_main02</texture>
+            <text_color>
+                <e r="170" g="170" b="170"/>
+            </text_color>
+			<input_icon x="0" y="11" width="18" height="23" stretch="1" spacing="-3" texture="controller_a"/>
+		</btn_accept>
+		
+		<btn_accept_pc x="184" y="512" width="158" height="44" stretch="1">
+			<text font="letterica18" align="c">ui_accept_eula</text>
+			<texture>ui_button_main02</texture>
+            <text_color>
+                <e r="170" g="170" b="170"/>
+            </text_color>
+		</btn_accept_pc>
+			
+		</dialog>
+		
+		<cap_disclamer x="256" y="0" width="512" height="768" stretch="1" complex_mode="1">
+				<text r="170" g="170" b="170" font="graffiti22" align="c" vert_align="c">ui_elua_disclamer</text>
+		</cap_disclamer>
+		
+	</main_dialog>
+</w>

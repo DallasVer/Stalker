@@ -1,0 +1,850 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<window>	
+	<!-- mtb-bartlomiej.kunikowski Start: Add one merged video as background -->
+	<back_video_orbis x="0" y="0" width="1024" height="768" stretch="1">
+		<texture x="0" y="0" width="1920" height="1080">ui\ui_mm_options_back_new</texture>
+	</back_video_orbis>
+	<!-- mtb-bartlomiej.kunikowski End -->
+
+<!-- MTB-Damian.Romanik [JP2-102] Start: Added textures for NX64 in both modes -->
+	<back_video_nx64 x="0" y="0" width="1024" height="768" stretch="1">
+		<texture x="0" y="0" width="1280" height="720">ui\ui_mm_options_back_nx64</texture>
+	</back_video_nx64>
+<!-- MTB-Damian.Romanik [JP2-102] End: Added textures for NX64 in both modes -->
+	
+	<back_video x="214" y="0" width="810" height="430" stretch="1">
+		<texture x="0" y="0" width="1024" height="430">ui\ui_mm_window_back_crop</texture>
+	</back_video>
+
+	<_back_video x="0" y="0" width="1024" height="512" stretch="1">
+		<texture>ui\ui_vid_back_02</texture>
+	</_back_video>
+
+	<background x="0" y="0" width="1024" height="768">
+		<texture ng_ratio="2">ui\ui_static_mm_back_03</texture>
+	</background>
+
+	<rug_video x="334" y="425" width="96" height="256" stretch = "1">
+		<texture x="1" y="1" width="126" height="254">ui\ui_mm_rug02</texture>
+	</rug_video>
+	
+	<main_dialog ui_scale_y_offset="5">
+		<dialog x="415" y="168" width="548" height="461">
+			<texture>ui_menu_options_dlg</texture>
+		</dialog>
+		<cap_options x="45" y="9" width="378" height="33" complex_mode="1">
+			<text font="graffiti22" r="215" g="195" b="170">ui_mm_options</text>
+		</cap_options>
+		<btn_accept x="219" y="429" width="157" height="48">
+			<text font="graffiti19" align="c">ui_mm_apply</text>
+			<texture>ui_button_main02</texture>
+			<text_color>
+				<e r="227" g="199" b="178"/> <t r="180" g="153" b="155"/> <d r="106" g="95" b="91"/> <h r="0" g="0" b="0"/>
+			</text_color>
+		</btn_accept>
+		<btn_cancel x="375" y="429" width="157" height="48">
+			<text font="graffiti19" align="c">ui_mm_cancel</text>
+			<texture>ui_button_main03</texture>
+			<text_color>
+				<e r="227" g="199" b="178"/> <t r="180" g="153" b="155"/> <d r="106" g="95" b="91"/> <h r="0" g="0" b="0"/>
+			</text_color>
+		</btn_cancel>
+		<tab x="55" y="48" width="461" height="26">
+			<button x="0" y="0" width="116" height="26">
+				<texture_offset x="0" y="-7"/>
+				<texture>ui_button_tablist</texture>
+				<text font="graffiti19" align="c">ui_mm_video</text>				
+				<text_color>
+					<e r="106" g="95" b="91"/> <t r="227" g="199" b="178"/> <h r="180" g="153" b="155"/>
+				</text_color>
+			</button>
+			<button x="116" y="0" width="116" height="26">
+				<texture_offset x="0" y="-7"/>
+				<texture>ui_button_tablist</texture>
+				<text font="graffiti19" align="c">ui_mm_sound</text>
+				<text_color>
+					<e r="106" g="95" b="91"/> <t r="227" g="199" b="178"/> <h r="180" g="153" b="155"/>
+				</text_color>
+			</button>
+			<button x="232" y="0" width="116" height="26">
+				<texture_offset x="0" y="-7"/>
+				<texture>ui_button_tablist</texture>
+				<text font="graffiti19" align="c">ui_mm_gameplay</text>
+				<text_color>
+					<e r="106" g="95" b="91"/> <t r="227" g="199" b="178"/> <h r="180" g="153" b="155"/>
+				</text_color>
+			</button>
+			<button x="348" y="0" width="116" height="26">
+				<texture_offset x="0" y="-7"/>
+				<texture>ui_button_tablist</texture>
+				<text font="graffiti19" align="c">ui_mm_controls</text>
+				<text_color>
+					<e r="106" g="95" b="91"/> <t r="227" g="199" b="178"/> <h r="180" g="153" b="155"/>
+				</text_color>
+			</button>
+		</tab>
+	</main_dialog>
+	<tab_video>
+		<scroll_v	x="0" y="10" width="457" height="313" 
+					right_ident="0" left_ident="0" top_indent="0" bottom_indent="0" 
+					vert_interval="0" always_show_scroll="0"/>
+
+		<templ_item width="450" height="30"/>
+	
+		<cap_preset x="20" y="0" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_quality_presets</text>			
+		</cap_preset>
+		<list_presets x="194" y="0" width="241" height="21" list_length="5">
+			<options_item entry="_preset" group="mm_opt_video_preset" depend="vid"/>
+			<text_color>
+				<e r="216" g="186" b="140"/> 
+				<d r="227" g="199" b="178"/>
+			</text_color>
+			<list_font_s r="240" g="217" b="182"/>
+			<list_font	 r="216" g="186" b="140" font="letterica16"/>
+		</list_presets>
+
+		<cap_resolution x="20" y="50" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_resolution</text>
+		</cap_resolution>
+		<list_resolution x="194" y="50" width="241" height="21" always_show_scroll="1">
+			<options_item entry="vid_mode" group="mm_opt_video" depend="vid"/>
+			<text_color>
+				<e r="216" g="186" b="140"/>
+				<d r="227" g="199" b="178"/>
+			</text_color>
+			<list_font_s r="240" g="217" b="182"/>
+			<list_font	 r="216" g="186" b="140" font="letterica16"/>
+		</list_resolution>
+		
+		<cap_display_mode x="20" y="80" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_display_mode</text>
+		</cap_display_mode>
+		<list_display_mode x="194" y="80" width="241" height="21" always_show_scroll="0" list_length="3">
+			<options_item entry="rs_display_mode" group="mm_opt_video" depend="vid"/>
+			<text_color>
+				<e r="216" g="186" b="140"/>
+				<d r="227" g="199" b="178"/>
+			</text_color>
+			<list_font_s r="240" g="217" b="182"/>
+			<list_font	 r="216" g="186" b="140" font="letterica16"/>
+		</list_display_mode>
+
+		<cap_frame_limit x="20" y="110" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_frame_limit</text>
+		</cap_frame_limit>
+		<list_frame_limit x="194" y="110" width="241" height="21" list_length="7" always_show_scroll="1">
+			<options_item entry="_frame_limit" group="mm_opt_video" depend="runtime"/>
+			<text_color>
+				<e r="216" g="186" b="140"/>
+				<d r="227" g="199" b="178"/>
+			</text_color>
+			<list_font_s r="240" g="217" b="182"/>
+			<list_font	 r="216" g="186" b="140" font="letterica16"/>
+		</list_frame_limit>
+
+		<cap_gamma x="20" y="140" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_gamma</text>
+		</cap_gamma>
+		<track_gamma x="194" y="140" width="241" height="21">
+			<options_item entry="rs_c_gamma" group="mm_opt_video"/>
+		</track_gamma>
+
+		<cap_contrast x="20" y="170" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_contrast</text>
+		</cap_contrast>
+		<track_contrast x="194" y="170" width="241" height="21">
+			<options_item entry="rs_c_contrast" group="mm_opt_video"/>
+		</track_contrast>
+
+		<cap_brightness x="20" y="200" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_brightness</text>
+		</cap_brightness>
+		<track_brightness x="194" y="200" width="241" height="21">
+			<options_item entry="rs_c_brightness" group="mm_opt_video"/>
+		</track_brightness>
+		
+		<cap_fov x="20" y="230" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_fov</text>
+		</cap_fov>
+		<track_fov x="194" y="230" width="241" height="21" step="2.5">
+			<options_item entry="rs_c_fov" group="mm_opt_video"/>
+		</track_fov>
+
+		<cap_vsync x="20" y="260" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_vsync</text>
+		</cap_vsync>
+		<check_vsync x="194" y="260" width="30" height="21">
+			<options_item entry="rs_v_sync" group="mm_opt_video_adv" depend="vid"/>
+		</check_vsync>
+		
+		<btn_advanced x="342" y="325" width="111" height="29">
+			<text align="c" font="letterica16" r="227" g="199" b="178">ui_mm_advanced</text>	
+			<texture>ui_button_ordinary</texture>			
+		</btn_advanced>
+		
+	</tab_video>
+	<tab_video_console>
+		<cap_gamma x="20" y="20" width="143" height="21">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_gamma</text>
+		</cap_gamma>
+		<track_gamma x="194" y="20" width="241" height="21">
+			<options_item entry="rs_c_gamma" group="mm_opt_video"/>
+		</track_gamma>
+		<cap_frame_limit x="20" y="50" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_frame_limit</text>
+		</cap_frame_limit>
+		<list_frame_limit x="194" y="50" width="241" height="21" list_length="7" always_show_scroll="1">
+			<options_item entry="_frame_limit" group="mm_opt_video" depend="vid"/>
+			<text_color>
+				<e r="216" g="186" b="140"/>
+				<d r="227" g="199" b="178"/>
+			</text_color>
+			<list_font_s r="240" g="217" b="182"/>
+			<list_font	 r="216" g="186" b="140" font="letterica16"/>
+		</list_frame_limit>
+		<cap_contrast x="20" y="50" width="143" height="21">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_contrast</text>
+		</cap_contrast>
+		<track_contrast x="194" y="50" width="241" height="21">
+			<options_item entry="rs_c_contrast" group="mm_opt_video"/>
+		</track_contrast>
+		<cap_brightness x="20" y="80" width="143" height="21">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_brightness</text>
+		</cap_brightness>
+		<track_brightness x="194" y="80" width="241" height="21">
+			<options_item entry="rs_c_brightness" group="mm_opt_video"/>
+		</track_brightness>
+
+		<cap_mblur_pwr x="20" y="50" width="143" height="21">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_mblur_pwr</text>
+		</cap_mblur_pwr>
+		<track_mblur_pwr x="194" y="50" width="241" height="21" step="0.01">
+			<options_item entry="r2_mblur" group="mm_opt_video"/>
+		</track_mblur_pwr>
+
+</tab_video_console>
+	<video_adv>
+		<scroll_v	x="0" y="10" width="457" height="313" 
+					right_ident="0" left_ident="0" top_indent="0" bottom_indent="0" 
+					vert_interval="0" always_show_scroll="0"/>
+
+		<templ_item width="450" height="30"/>
+
+		<cap_mblur_pwr x="20" y="0" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_mblur_pwr</text>
+		</cap_mblur_pwr>
+		<track_mblur_pwr x="194" y="0" width="241" height="21" step="0.01">
+			<options_item entry="r2_mblur" group="mm_opt_video"/>
+		</track_mblur_pwr>
+
+		<cap_vis_dist x="20" y="0" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_vis_distance</text>
+		</cap_vis_dist>
+		<track_vis_dist x="194" y="0" width="245" height="21" step="0.1">
+			<options_item entry="rs_vis_distance" group="mm_opt_video_adv"/>
+		</track_vis_dist>
+		
+		<cap_geometry_lod x="20" y="0" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_geometry_lod</text>
+		</cap_geometry_lod>
+		<track_geometry_lod x="194" y="0" width="245" height="21" step="0.1">
+			<options_item entry="r__geometry_lod" group="mm_opt_video_adv"/>
+		</track_geometry_lod>
+		
+		<cap_detail_density x="20" y="0" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_detail_density</text>
+		</cap_detail_density>
+		<track_detail_density x="194" y="0" width="245" height="21" invert="1" step="0.02">
+			<options_item entry="r__detail_density" group="mm_opt_video_adv" depend="restart"/>
+		</track_detail_density>
+
+		<cap_texture_lod x="20" y="0" width="143" height="21"  complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_texture_quality</text>
+		</cap_texture_lod>
+		<track_texture_lod x="194" y="0" width="245" height="21" invert="1" step="1" is_integer="1">
+			<options_item entry="texture_lod" group="mm_opt_video_adv" depend="restart"/>
+		</track_texture_lod>
+	
+		<cap_aniso x="20" y="0" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_anisotropic</text>
+		</cap_aniso>
+		<track_aniso x="194" y="0" width="245" height="21" step="1" is_integer="1">
+			<options_item entry="r__tf_aniso" group="mm_opt_video_adv"/>
+		</track_aniso>
+		
+		<cap_ssample x="20" y="0" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_supersample</text>
+		</cap_ssample>
+
+		<check_fxaa x="194" y="0" width="30" height="21">
+			<options_item entry="mtb_fxaa" group="mm_opt_video_adv" depend="restart"/>
+		</check_fxaa>
+
+		<cap_r2_sun x="20" y="0" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_r2_sun</text>
+		</cap_r2_sun>
+		<check_r2_sun x="194" y="0" width="30" height="21">
+			<options_item entry="r2_sun" group="mm_opt_video"/>
+		</check_r2_sun>
+		
+		<cap_r2_sun_details x="20" y="0" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_r2_sun_details</text>
+		</cap_r2_sun_details>
+		<check_r2_sun_details x="194" y="0" width="30" height="21">
+			<options_item entry="r2_sun_details" group="mm_opt_video"/>
+		</check_r2_sun_details>
+
+		<cap_light_distance x="20" y="0" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_light_distance</text>
+		</cap_light_distance>
+		<track_light_distance x="194" y="0" width="245" height="21">
+			<options_item entry="r2_slight_fade" group="mm_opt_video_adv"/>
+		</track_light_distance>
+		
+		<cap_npc_torch x="20" y="0" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_npc_torch</text>
+		</cap_npc_torch>
+		<check_npc_torch x="194" y="0" width="243" height="21">
+			<options_item entry="ai_use_torch_dynamic_lights" group="mm_opt_video_adv" depend="restart"/>
+		</check_npc_torch>
+		
+		<cap_particles_distance x="20" y="0" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_sun_quality</text>
+		</cap_particles_distance>
+		<track_particles_distance x="194" y="0" width="245" height="21" step="0.1">
+			<options_item entry="r2_ls_squality" group="mm_opt_video_adv"/>
+		</track_particles_distance>
+
+	    <cap_r3_dynamic_wet_surfaces x="20" y="0" width="143" height="21" complex_mode="1">
+      		<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_r3_dynamic_wet_surfaces</text>
+    	</cap_r3_dynamic_wet_surfaces>
+    	<check_r3_dynamic_wet_surfaces x="194" y="0" width="243" height="21">
+      		<options_item entry="r3_dynamic_wet_surfaces" group="mm_opt_video" depend="restart"/>
+    	</check_r3_dynamic_wet_surfaces>
+
+		<btn_to_simply x="342" y="325" width="111" height="29">
+			<text align="c" font="letterica16" r="227" g="199" b="178">ui_mm_simply</text>	
+			<texture>ui_button_ordinary</texture>			
+		</btn_to_simply>
+		
+		<cap_dof x="20" y="0" width="143" height="21" complex_mode="1">
+		  <text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_dof</text>
+		</cap_dof>
+		<check_dof x="194" y="0" width="243" height="21" stretch="1">
+		  <options_item entry="r2_dof_enable" group="mm_opt_video_adv" depend="restart"/>
+		</check_dof>
+		
+		<cap_ao x="20" y="0" width="143" height="76" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_ssao_text</text>
+		</cap_ao>
+		<radio_tab_ao_options x="194" y="0" width="243" height="101" radio="1">
+			<options_item entry="r2_ssao_mode" group="mm_opt_video_adv" depend="restart"/>
+			<button x="-8" y="0" width="37" height="28" id="st_opt_off" stretch="1">
+				<text font="letterica16" vert_align="c" x="29" y="3" align="l">st_opt_off</text>
+				<text_color>
+					<e r="240" g="217" b="182"/>
+					<d r="70" g="70" b="70"/>
+				</text_color>
+			</button>
+			<button x="-8" y="25" width="37" height="28" id="ui_mm_default" stretch="1">
+				<text font="letterica16" vert_align="c" x="29" y="3" align="l">ui_mm_default</text>
+				<text_color>
+					<e r="240" g="217" b="182"/>
+					<d r="70" g="70" b="70"/>
+				</text_color>
+			</button>
+			<button x="-8" y="50" width="37" height="28" id="ui_mm_hdao" stretch="1">
+				<text font="letterica16" vert_align="c" x="29" y="3" align="l">ui_mm_hdao</text>
+				<text_color>
+					<e r="240" g="217" b="182"/>
+					<d r="70" g="70" b="70"/>
+				</text_color>
+			</button>
+			<button x="-8" y="75" width="37" height="28" id="ui_mm_hbao" stretch="1">
+				<text font="letterica16" vert_align="c" x="29" y="3" align="l">ui_mm_hbao</text>
+				<text_color>
+					<e r="240" g="217" b="182"/>
+					<d r="70" g="70" b="70"/>
+				</text_color>
+			</button>
+		</radio_tab_ao_options>
+
+		<cap_ao_c x="20" y="0" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_ssao_text</text>
+		</cap_ao_c>
+		<combo_ao_options x="194" y="0" width="243" height="21" always_show_scroll="0">
+			<options_item entry="r2_ssao_mode" group="mm_opt_video_adv" depend="restart"/>
+			<list_font r="170" g="170" b="170" font="letterica16"/>
+			<text_color>
+				<e r="216" g="186" b="140"/>
+				<d color="gray"/>
+			</text_color>
+			<list_font_s r="240" g="217" b="182"/>
+			<list_font	r="216" g="186" b="140" font="letterica16"/>
+		</combo_ao_options>
+
+		<cap_ssao x="20" y="0" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_ssao_quality</text>
+		</cap_ssao>
+		<combo_ssao x="194" y="0" width="243" height="21" always_show_scroll="1">
+		  <options_item entry="r2_ssao" group="mm_opt_video" depend="restart"/>
+		  <text_color>
+			<e r="216" g="186" b="140"/>
+			<d color="gray"/>
+		  </text_color>
+		  <list_font_s r="240" g="217" b="182"/>
+		  <list_font	r="216" g="186" b="140" font="letterica16"/>
+		</combo_ssao>
+		
+		<cap_r4_fsr x="20" y="0" width="143" height="21" complex_mode="1">
+            <text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_enable_fsr</text>
+        </cap_r4_fsr>
+		<combo_r4_fsr x="194" y="0" width="243" height="21" always_show_scroll="1">
+			<options_item entry="mtb_upscaler_type" group="mm_opt_video" depend="vid" />
+			<text_color>
+				<e r="216" g="186" b="140" />
+				<d color="ui_gray" />
+			</text_color>
+			<list_font_s r="240" g="217" b="182" />
+			<list_font r="216" g="186" b="140" font="letterica16" />
+		</combo_r4_fsr>
+		
+		<cap_r4_fsr_sharpen x="20" y="0" width="143" height="21" complex_mode="1">
+            <text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_enable_fsr_sharpen</text>
+        </cap_r4_fsr_sharpen>
+        <check_r4_fsr_sharpen x="194" y="0" width="243" height="21" stretch="1">
+            <options_item entry="mtb_fsr_enable_sharpen" group="mm_opt_video_adv" depend="restart"/>
+        </check_r4_fsr_sharpen>
+		
+		<cap_r4_fsr_sharpness x="20" y="0" width="143" height="21" complex_mode="1">
+            <text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_fsr_sharpeness</text>
+        </cap_r4_fsr_sharpness>
+        <track_r4_frs_sharpness x="194" y="0" width="245" height="21" step="0.1">
+            <options_item entry="mtb_fsr_sharpness" group="mm_opt_video_adv"/>
+        </track_r4_frs_sharpness>
+
+		<cap_r4_fsr_frame_generation x="20" y="0" width="143" height="21" complex_mode="1">
+            <text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_enable_fsr_frame_generation</text>
+        </cap_r4_fsr_frame_generation>
+        <check_r4_fsr_frame_generation x="194" y="0" width="243" height="21" stretch="1">
+            <options_item entry="mtb_fsr_frame_generation" group="mm_opt_video_adv" depend="restart"/>
+        </check_r4_fsr_frame_generation>
+		
+		<cap_r4_upscale_quality x="20" y="0" width="143" height="21" complex_mode="1">
+            <text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_upscale_quality</text>
+        </cap_r4_upscale_quality>
+        <combo_r4_upscale_quality x="194" y="0" width="243" height="21" always_show_scroll="1">
+            <options_item entry="mtb_upscale_quality" group="mm_opt_video_adv" depend="vid"/>
+			<text_color>
+				<e r="216" g="186" b="140"/>
+				<d color="gray"/>
+			</text_color>
+			<list_font_s r="240" g="217" b="182"/>
+			<list_font	r="216" g="186" b="140" font="letterica16"/>
+        </combo_r4_upscale_quality>
+		
+	</video_adv>
+
+	<tab_sound>
+		<cap_mastervolume x="20" y="20" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_master_volume</text>
+		</cap_mastervolume>
+		<track_mastervolume x="194" y="20" width="245" height="21">
+			<options_item entry="snd_volume_eff" group="mm_opt_sound"/>
+		</track_mastervolume>
+		
+		<cap_musicvolume x="20" y="50" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_music_volume</text>
+		</cap_musicvolume>
+		<track_musicvolume x="194" y="50" width="245" height="21">
+			<options_item entry="snd_volume_music_opt_value" group="mm_opt_sound"/>
+		</track_musicvolume>		
+		
+		<_cap_soundquality x="20" y="80" width="143" height="21">
+			<text font="letterica16" r="215" g="195" b="170">ui_mm_sound_quality</text>
+		</_cap_soundquality>
+		<_list_soundquality x="194" y="80" width="245" height="21">
+			<options_item entry="snd_freq" group="mm_opt_sound"/>
+		</_list_soundquality>
+		<!--
+		<check_eax x="20" y="70" width="143" height="21">
+			<options_item entry="snd_efx" group="mm_opt_sound"/>
+			<text font="letterica16" r="215" g="195" b="170">ui_mm_eax</text>
+		</check_eax>
+		-->
+
+		<!-- mtb-tomasz.tkaczuk controller speaker settings -->
+		<cap_cspk x="20" y="110" width="143" height="24" complex_mode="1">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_controller_speaker_enable</text>
+		</cap_cspk>
+		<check_cspk x="194" y="110" width="27" stretch="1" height="21">
+			<options_item entry="bEnableControllerSpeaker" group="mm_opt_sound" depend="snd"/>
+		</check_cspk>
+		<cap_cspk_vol x="20" y="140" width="143" height="24" complex_mode="1">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_controller_speaker_volume</text>
+		</cap_cspk_vol>
+		<track_cspk_vol x="194" y="140" width="261" height="21">
+			<options_item entry="controllerSpeakerVolume" group="mm_opt_sound" depend="snd"/>
+		</track_cspk_vol>
+		<!-- mtb-tomasz.tkaczuk controller speaker settings end -->
+
+		<btn_default_set x="342" y="325" width="111" height="29">
+			<text align="c" font="letterica16" r="188" g="153" b="123">ui_mm_default</text>	
+			<texture>ui_button_ordinary</texture>			
+		</btn_default_set>
+	</tab_sound>
+	<tab_sound_console>		
+		<cap_mastervolume x="20" y="20" width="143" height="21">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_master_volume</text>
+		</cap_mastervolume>
+		<track_mastervolume x="194" y="20" width="241" height="21">
+			<options_item entry="snd_volume_eff" group="mm_opt_sound"/>
+		</track_mastervolume>
+
+		<cap_musicvolume x="20" y="50" width="143" height="21">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_music_volume</text>
+		</cap_musicvolume>
+		<track_musicvolume x="194" y="50" width="241" height="21">
+			<options_item entry="snd_volume_music_opt_value" group="mm_opt_sound"/>
+		</track_musicvolume>
+
+		<!-- mtb-tomasz.tkaczuk controller speaker settings -->
+		<cap_cspk x="20" y="80" width="143" height="24" complex_mode="1">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_controller_speaker_enable</text>
+		</cap_cspk>
+		<check_cspk x="194" y="80" width="27" stretch="1" height="21">
+			<options_item entry="bEnableControllerSpeaker" group="mm_opt_sound" depend="snd"/>
+		</check_cspk>
+		<cap_cspk_vol x="20" y="110" width="143" height="24" complex_mode="1">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_controller_speaker_volume</text>
+		</cap_cspk_vol>
+		<track_cspk_vol x="194" y="110" width="261" height="21">
+			<options_item entry="controllerSpeakerVolume" group="mm_opt_sound" depend="snd"/>
+		</track_cspk_vol>
+		<!-- mtb-tomasz.tkaczuk controller speaker settings end -->
+
+
+		<btn_default_set x="342" y="325" width="111" height="29">
+			<text align="c" font="letterica16" r="188" g="153" b="123">ui_mm_default</text>	
+			<texture>ui_button_ordinary</texture>			
+		</btn_default_set>
+		
+	</tab_sound_console>
+	<tab_gameplay>
+		<scroll_v	x="0" y="10" width="457" height="313" 
+					right_ident="0" left_ident="0" top_indent="9" bottom_indent="0" 
+					vert_interval="0" always_show_scroll="0"/>
+
+		<templ_item width="450" height="30"/>
+		
+		<cap_difficulty x="20" y="20" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" vert_align="c" align="r">ui_mm_difficulty</text>			
+		</cap_difficulty>
+
+		<list_difficulty x="194" y="20" width="241" height="21">	
+			<options_item entry="g_game_difficulty" group="mm_opt_gameplay"/>
+			<text_color>
+				<e r="216" g="186" b="140"/>
+			</text_color>
+			<list_font_s r="240" g="217" b="182"/>
+			<list_font	 r="216" g="186" b="140" font="letterica16"/>
+		</list_difficulty>
+		
+		<cap_check_crosshair x="20" y="50" width="143" height="21" complex_mode="1">
+			<text font="letterica16"  r="215" g="195" b="170" vert_align="c" align="r">ui_mm_show_crosshair</text>
+		</cap_check_crosshair>
+		<check_crosshair x="194" y="55" width="27" height="21" stretch="1">
+			<options_item entry="hud_crosshair" group="mm_opt_gameplay"/>
+		</check_crosshair>
+
+		<cap_check_dyn_crosshair x="20" y="80" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" vert_align="c" align="r">ui_mm_dyn_crosshair</text>
+		</cap_check_dyn_crosshair>
+		<check_dyn_crosshair x="194" y="85" width="27" height="21" stretch="1">
+			<options_item entry="cl_dynamiccrosshair" group="mm_opt_gameplay"/>
+		</check_dyn_crosshair>
+
+		<cap_check_show_weapon x="20" y="110" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" vert_align="c" align="r">ui_mm_show_weapon</text>
+		</cap_check_show_weapon>
+		<check_show_weapon x="194" y="115" width="27" height="21" stretch="1">
+			<options_item entry="hud_weapon" group="mm_opt_gameplay"/>
+		</check_show_weapon>
+
+		<cap_check_dist x="13" y="140" width="150" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" vert_align="c" align="r">ui_mm_crosshair_distance</text>
+		</cap_check_dist>
+		<check_dist x="194" y="145" width="27" height="21" stretch="1">
+			<options_item entry="hud_crosshair_dist" group="mm_opt_gameplay"/>
+		</check_dist>
+
+		<cap_check_tips x="20" y="170" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" vert_align="c" align="r">ui_mm_tips</text>
+		</cap_check_tips>
+		<check_tips x="194" y="175" width="27" height="21" stretch="1">
+			<options_item entry="hud_info" group="mm_opt_gameplay"/>
+		</check_tips>
+		
+		<cap_language x="20" y="200" width="143" height="21" complex_mode="1">
+            <text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_language</text>
+        </cap_language>
+        <list_language x="194" y="200" width="241" height="21">
+            <options_item entry="g_game_language" group="mm_opt_gameplay"/>
+           <text_color>
+				<e r="216" g="186" b="140"/>
+			</text_color>
+			<list_font_s r="240" g="217" b="182"/>
+			<list_font	 r="216" g="186" b="140" font="letterica18all"/>
+        </list_language>
+		
+		<cap_language_sound x="20" y="230" width="143" height="21" complex_mode="1">
+            <text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_language_sound</text>
+        </cap_language_sound>
+        <list_language_sound x="194" y="230" width="241" height="21">
+            <options_item entry="g_game_language_sound" group="mm_opt_gameplay"/>
+            <text_color>
+				<e r="216" g="186" b="140"/>
+			</text_color>
+			<list_font_s r="240" g="217" b="182"/>
+			<list_font	 r="216" g="186" b="140" font="letterica18all"/>
+        </list_language_sound>
+
+		<btn_check_updates x="342" y="290" width="111" height="29">
+			<text align="c" font="letterica16" r="227" g="199" b="178">ui_mm_check_updates</text>	
+			<texture>ui_button_ordinary</texture>			
+		</btn_check_updates>
+		
+	</tab_gameplay>
+	<tab_controls>
+		<scroll_v	x="0" y="10" width="457" height="313" 
+					right_ident="0" left_ident="0" top_indent="9" bottom_indent="0" 
+					vert_interval="0" always_show_scroll="0"/>
+
+		<templ_item width="450" height="30"/>
+		<!-- =================== PC only ===============================-->
+		<cap_controller_type x="20" y="20" width="143" height="21" complex_mode="1">
+			<text r="215" g="195" b="170" font="letterica16" align="r" vert_align="c">ui_mm_controller_type</text>
+		</cap_controller_type>
+		<list_controllers x="194" y="20" width="241" height="21">
+			<options_item entry="ui_mode" group="mm_opt_controls"/>
+			<text_color>
+				<e r="216" g="186" b="140"/>
+				<d r="70" g="70" b="70"/>
+			</text_color>
+			<list_font_s r="240" g="217" b="182"/>
+			<list_font	 r="216" g="186" b="140" font="letterica16"/>
+		</list_controllers>
+		<cap_mousesens x="20" y="50" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" align="r" vert_align="c">ui_mm_mouse_sense</text>
+		</cap_mousesens>
+		<track_mousesens x="194" y="50" width="241" height="21" step="0.01">
+			<options_item entry="mouse_sens" group="mm_opt_controls"/>
+		</track_mousesens>
+		
+		<cap_check_crouch_toggle x="20" y="110" width="143" height="24" complex_mode="1">
+            <text r="215" g="195" b="170" font="letterica16" align="r" vert_align="c">ui_mm_crouch_toggle</text>
+        </cap_check_crouch_toggle>
+        <check_crouch_toggle x="194" y="110" width="27" stretch="1" height="21">
+            <options_item entry="g_crouch_toggle" group="mm_opt_controls"/>
+        </check_crouch_toggle>
+		
+		<cap_check_sprint_toggle x="20" y="140" width="143" height="24" complex_mode="1">
+            <text r="215" g="195" b="170" font="letterica16" align="r" vert_align="c">ui_mm_sprint_toggle</text>
+        </cap_check_sprint_toggle>
+        <check_sprint_toggle x="194" y="140" width="27" stretch="1" height="21">
+            <options_item entry="g_sprint_toggle" group="mm_opt_controls"/>
+        </check_sprint_toggle>	
+		
+		<btn_default x="342" y="325" width="111" height="29">
+			<text align="c" font="letterica16" r="227" g="199" b="178">ui_mm_default</text>	
+			<texture>ui_button_ordinary</texture>			
+		</btn_default>
+		<!-- ========================PC Controller Only==================-->
+		<cap_controller_icons_type x="20" y="230" width="143" height="24" complex_mode="1">
+			<text r="215" g="195" b="170" font="letterica16" align="r" vert_align="c">ui_mm_controller_icon_type</text>
+		</cap_controller_icons_type>
+		<list_controllers_icons_type x="194" y="230" width="241" height="24">
+			<options_item entry="g_game_controller_icon_type" group="mm_opt_controls"/>
+			<text_color>
+				<e r="216" g="186" b="140"/>
+			</text_color>
+			<list_font_s r="240" g="217" b="182"/>
+			<list_font	 r="216" g="186" b="140" font="letterica16"/>
+		</list_controllers_icons_type>
+		<!-- ========================Controller ==========================-->
+		<cap_controllersens_x x="20" y="50" width="143" height="24" complex_mode="1">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_horizontal_sense</text>
+		</cap_controllersens_x>
+		<track_controllersens_x x="194" y="50" width="241" height="16" step="0.01">
+			<options_item entry="controller_sens_x" group="mm_opt_controls"/>
+		</track_controllersens_x>
+		<cap_controllersens_y x="20" y="80" width="143" height="24" complex_mode="1">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_vertical_sense</text>
+		</cap_controllersens_y>
+		<track_controllersens_y x="194" y="80" width="241" height="16" step="0.01">
+			<options_item entry="controller_sens_y" group="mm_opt_controls"/>
+		</track_controllersens_y>
+		
+		<cap_ads_sens x="20" y="63" width="143" height="24" complex_mode="1">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_ads_sens</text>
+		</cap_ads_sens>
+		<track_ads_sens x="194" y="60" width="241" height="16" step="0.05" ng_ratio="2.0">
+			<options_item entry="ads_sens" group="mm_opt_controls"/>
+		</track_ads_sens>
+		<cap_ads_scope_sens x="20" y="63" width="143" height="24" complex_mode="1">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_ads_scope_sens</text>
+		</cap_ads_scope_sens>
+		<track_ads_scope_sens x="194" y="60" width="241" height="16" step="0.05" ng_ratio="2.0">
+			<options_item entry="ads_scope_sens" group="mm_opt_controls"/>
+		</track_ads_scope_sens>	
+		<cap_shooting_sens x="20" y="63" width="143" height="24" complex_mode="1">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_shoot_sens</text>
+		</cap_shooting_sens>
+		<track_shooting_sens x="194" y="60" width="241" height="16" step="0.05" ng_ratio="2.0">
+			<options_item entry="shooting_sens" group="mm_opt_controls"/>
+		</track_shooting_sens>
+		
+		<cap_adaptive_trigger x="20" y="63" width="143" height="24" complex_mode="1">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_adaptive_trigger</text>
+		</cap_adaptive_trigger>
+        <check_adaptive_trigger x="194" y="110" width="27" stretch="1" height="21">
+            <options_item entry="bAllowControllerAdaptiveTrig" group="mm_opt_controls"/>
+        </check_adaptive_trigger>
+
+				<!-- MTB-Damian.Romanik [JUD-34] Start: Elements for setting autoaim system -->
+		<cap_check_autoaim_enable x="10" y="140" width="153" height="21" complex_mode="1">
+			<text font="letterica16" r="170" g="170" b="170" vert_align="c" align="r">ui_mm_autoaim_enable</text>
+		</cap_check_autoaim_enable>
+		<check_autoaim_enable x="194" y="140" width="27" height="21" stretch="1">
+			<options_item entry="autoaim_enabled" group="mm_opt_controls"/>
+		</check_autoaim_enable>
+
+		<cap_check_autoaim_enable_track x="10" y="170" width="153" height="21" complex_mode="1">
+			<text font="letterica16" r="170" g="170" b="170" vert_align="c" align="r">ui_mm_autoaim_enabletracking</text>
+		</cap_check_autoaim_enable_track>
+		<check_autoaim_enable_track x="194" y="170" width="27" height="21" stretch="1">
+			<options_item entry="autoaim_enabledtracking" group="mm_opt_controls"/>
+		</check_autoaim_enable_track>
+
+		<cap_autoaim_strength x="10" y="200" width="153" height="24" complex_mode="1">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_autoaim_strength</text>
+		</cap_autoaim_strength>
+		<track_autoaim_strength x="194" y="200" width="241" height="16" step="0.05">
+			<options_item entry="autoaim_strenght" group="mm_opt_controls"/>
+		</track_autoaim_strength>
+		 <!-- MTB-Damian.Romanik [JUD-34] End -->
+		
+		<!-- MTB-Damian.Romanik [JP2-691] Start -->
+		<cap_check_gyroscope_enable x="10" y="230" width="150" height="21" complex_mode="1">
+			<text font="letterica16" r="170" g="170" b="170" vert_align="c" align="r">ui_mm_gyroscope_enable</text>
+		</cap_check_gyroscope_enable>
+		<check_gyroscope_enable x="194" y="230" width="27" height="21" stretch="1">
+			<options_item entry="g_GyroState_Enabled" group="mm_opt_controls"/>
+		</check_gyroscope_enable>
+
+		<cap_gyroscope_strengthV x="10" y="260" width="153" height="21" complex_mode="1">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_gyroscope_sens_v</text>
+		</cap_gyroscope_strengthV>
+		<track_gyroscope_strengthV x="194" y="260" width="241" height="16" step="0.3">
+			<options_item entry="g_GyroSensitivityV" group="mm_opt_controls"/>
+		</track_gyroscope_strengthV>
+		
+		<cap_gyroscope_strengthH x="10" y="290" width="153" height="21" complex_mode="1">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_gyroscope_sens_h</text>
+		</cap_gyroscope_strengthH>
+		<track_gyroscope_strengthH x="194" y="290" width="241" height="16" step="0.3">
+			<options_item entry="g_GyroSensitivityH" group="mm_opt_controls"/>
+		</track_gyroscope_strengthH>
+
+		<cap_check_gyroscope_smooth x="10" y="320" width="153" height="21" complex_mode="1">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_gyro_smoothing</text>
+		</cap_check_gyroscope_smooth>
+		<check_gyroscope_smooth x="194" y="320" width="27" height="21" stretch="1">
+			<options_item entry="g_GyroState_Smoothing" group="mm_opt_controls"/>
+		</check_gyroscope_smooth>
+
+		<cap_check_gyroscope_onlyAim x="10" y="350" width="153" height="21" complex_mode="1">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_gyro_onlyaim</text>
+		</cap_check_gyroscope_onlyAim>
+		<check_gyroscope_onlyAim x="194" y="350" width="27" height="21" stretch="1">
+			<options_item entry="g_GyroState_WhenAim" group="mm_opt_controls"/>
+		</check_gyroscope_onlyAim>
+
+		<cap_gyroscope_there2 x="10" y="390" width="153" height="21" complex_mode="1">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c">ui_mm_gyro_smooth_threshold2</text>
+		</cap_gyroscope_there2>
+		<track_gyroscope_there2 x="194" y="390" width="241" height="16" step="0.05">
+			<options_item entry="gyro_smooth_threshold2" group="mm_opt_controls"/>
+		</track_gyroscope_there2>
+
+		<cap_check_gyroscope_invertH x="10" y="420" width="150" height="21" complex_mode="1">
+			<text font="letterica16" r="170" g="170" b="170" vert_align="c" align="r">ui_mm_gyro_invertH</text>
+		</cap_check_gyroscope_invertH>
+		<check_gyroscope_invertH x="194" y="420" width="27" height="21" stretch="1">
+			<options_item entry="g_GyroState_HInvert" group="mm_opt_controls"/>
+		</check_gyroscope_invertH>
+
+		<cap_check_gyroscope_invertV x="10" y="450" width="150" height="21" complex_mode="1">
+			<text font="letterica16" r="170" g="170" b="170" vert_align="c" align="r">ui_mm_gyro_invertV</text>
+		</cap_check_gyroscope_invertV>
+		<check_gyroscope_invertV x="194" y="450" width="27" height="21" stretch="1">
+			<options_item entry="g_GyroState_VInvert" group="mm_opt_controls"/>
+		</check_gyroscope_invertV>
+		<!-- MTB-Damian.Romanik [JP2-691] End -->
+		
+		<!-- ====================== Common ===============================-->
+		
+		<cap_check_mouseinvert x="20" y="80" width="143" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" vert_align="c" align="r">ui_mm_invert_mouse</text>
+		</cap_check_mouseinvert>
+		<check_mouseinvert x="194" y="80" width="27" height="21" stretch="1">
+			<options_item entry="mouse_invert" group="mm_opt_controls"/>	
+		</check_mouseinvert>
+
+		<cap_show_controlls x="20" y="170" width="143" height="24" complex_mode="1">
+			<text r="170" g="170" b="170" font="letterica16" align="r" vert_align="c"> </text>
+		</cap_show_controlls>
+		<btn_show_controlls x="192" y="170" width="86" height="24" stretch="1">
+			<auto_static x="30" y="5" width="56" height="24">
+				<text align="c" font="letterica16" r="227" g="199" b="178">ui_mm_controls</text>
+			</auto_static>
+			<texture>ui_button_ordinary</texture>
+        </btn_show_controlls>	
+	</tab_controls>	
+	
+	<frame x="0" y="0" width="470" height="330">
+		<texture>ui_tablist_textbox</texture>		
+	</frame>
+	<frame_gameplay x="0" y="0" width="470" height="330">
+		<texture>ui_tablist_textbox</texture>		
+	</frame_gameplay>
+	<frame_videoadv x="0" y="0" width="470" height="330">
+		<texture>ui_tablist_textbox</texture>		
+	</frame_videoadv>
+	<download_static x="186" y="717" width="603" height="51">
+		<texture>ui_patch_back</texture>
+	</download_static>
+
+	<download_text x="200" y="730" width="480" height="30">
+		<text align="c" font="letterica16" r="135" g="123" b="116" complex_mode="0">mm_mp_progress</text>	
+	</download_text>
+	
+	<progress_download x="222" y="754" width="403" height="10" horz="1" min="0" max="100">
+		<progress>
+			<texture>ui_patch_progress</texture>
+		</progress>
+	</progress_download>
+	
+	<btn_cancel_download x="652" y="732" width="111" height="29">
+		<text align="c" font="letterica16" r="227" g="199" b="178">mm_mp_cancel</text>	
+		<texture>ui_button_ordinary</texture>			
+	</btn_cancel_download>
+	
+	<input_legend x="0" y="720" width="1024" height="50">
+		<scroll_area_margins left="30" right="30" top="0" bottom="0"/>
+		<text align="c" vert_align="c" font="graffiti22" color="ilegendtext"/>
+	</input_legend>
+	
+</window>

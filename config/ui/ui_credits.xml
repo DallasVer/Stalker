@@ -1,0 +1,96 @@
+
+	<credits_seq>
+		<global_wnd x="0" y="0" width="1024" height="768">
+
+			<auto_static x="100" y="0" width="600" height="660" stretch = "1">
+				<texture x="0" y="0" width="728" height="660">ui\ui_mm_credits_back</texture>
+			</auto_static>
+
+
+			<auto_static x="0" y="0" width="1024" height="768">
+				<texture x="0" y="0" width="1024" height="768" ng_ratio="2">ui\ui_static_mm_back_06</texture>
+			</auto_static>
+			<auto_static x="523" y="652" width="189" height="126" stretch = "1">
+				<texture x="3" y="3" width="252" height="124">ui\ui_mm_coal</texture>
+			</auto_static>
+
+			<input_legend x="0" y="720" width="1024" height="50">
+				<scroll_area_margins left="30" right="30" top="0" bottom="0"/>
+				<text align="c" vert_align="c" font="graffiti22" color="ilegendtext"/>
+				<item string_id="legend_ui_back"/>
+			</input_legend>
+
+		</global_wnd>
+
+		<play_each_item>1</play_each_item>
+
+#include "ui\ui_credits_base.xml"	
+	
+	</credits_seq>
+
+
+	<credits_seq_orbis>
+		<!-- mtb-bartlomiej.kunikowski: Add one merged video as background -->
+		<global_wnd x="0" y="0" width="1024" height="768">
+
+			<auto_static x="0" y="0" width="1024" height="768" stretch="1">
+				<texture x="0" y="0" width="1920" height="1080">ui\ui_mm_credits_back_new</texture>
+			</auto_static>
+	
+			<input_legend x="0" y="720" width="1024" height="50">
+				<scroll_area_margins left="30" right="30" top="0" bottom="0"/>
+				<text align="c" vert_align="c" font="graffiti22" color="ilegendtext"/>
+				<item string_id="legend_ui_back"/>
+			</input_legend>
+		</global_wnd>
+
+		<play_each_item>1</play_each_item>
+
+#include "ui\ui_credits_base.xml"
+	
+	</credits_seq_orbis>
+
+
+	<credits_seq_jp2>
+		<!-- mtb-bartlomiej.kunikowski: Add one merged video as background -->
+		<global_wnd x="0" y="0" width="1024" height="768">
+
+			<auto_static x="0" y="0" width="1024" height="768" stretch="1">
+				<texture x="0" y="0" width="1920" height="1080">ui\ui_mm_credits_back_new</texture>
+			</auto_static>
+	
+			<input_legend x="0" y="720" width="1024" height="50">
+				<scroll_area_margins left="30" right="30" top="0" bottom="0"/>
+				<text align="c" vert_align="c" font="graffiti22" color="ilegendtext"/>
+				<item string_id="legend_ui_back"/>
+			</input_legend>
+		</global_wnd>
+
+		<play_each_item>1</play_each_item>
+
+#include "ui\ui_credits_jp2.xml"
+
+	</credits_seq_jp2>
+
+
+<!-- MTB-Damian.Romanik [JP2-102] Start: Add credits for NX64 -->
+	<credits_seq_nx64>
+		<global_wnd x="0" y="0" width="1024" height="768">
+
+			<auto_static x="0" y="0" width="1024" height="768" stretch="1">
+				<texture x="0" y="0" width="1280" height="720">ui\ui_mm_credits_back_nx64</texture>
+			</auto_static>
+
+			<input_legend x="0" y="720" width="1024" height="50">
+				<scroll_area_margins left="30" right="30" top="0" bottom="0"/>
+				<text align="c" vert_align="c" font="graffiti22" color="ilegendtext"/>
+				<item string_id="legend_ui_back"/>
+			</input_legend>
+		</global_wnd>
+
+		<play_each_item>1</play_each_item>
+
+#include "ui\ui_credits_jp2.xml"
+
+	</credits_seq_nx64>
+<!-- MTB-Damian.Romanik [JP2-102] End: Add credits for NX64 -->

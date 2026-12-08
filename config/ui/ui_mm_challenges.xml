@@ -1,0 +1,68 @@
+<w>
+	<background x="0" y="0" width="1024" height="768">
+		<texture ng_ratio="2">ui\ui_static_mm_back_03</texture>
+	</background>
+
+	<back_video_orbis x="0" y="0" width="1024" height="768" stretch="1">
+		<texture x="0" y="0" width="1920" height="1080">ui\ui_mm_options_back_new</texture>
+	</back_video_orbis>
+
+<!-- MTB-Damian.Romanik [JP2-102] Start: Added textures for NX64 in both modes -->
+	<back_video_nx64 x="0" y="0" width="1024" height="768" stretch="1">
+		<texture x="0" y="0" width="1280" height="720">ui\ui_mm_load_back_nx64</texture>
+	</back_video_nx64>
+<!-- MTB-Damian.Romanik [JP2-102] End: Added textures for NX64 in both modes -->
+	
+	<back_video x="214" y="0" width="810" height="430" stretch="1">
+		<texture x="0" y="0" width="1024" height="430">ui\ui_mm_window_back_crop</texture>
+	</back_video>
+
+	<rug_video x="334" y="425" width="96" height="256" stretch = "1">
+		<texture>ui\ui_mm_rug02</texture>
+	</rug_video>
+	
+	<main_dialog ui_scale_y_offset="5">
+		<dialog x="112" y="274" width="800" height="462" stretch="1">
+			<texture>ui_menu_options_dlg</texture>
+		</dialog>
+
+		<btn_cancel x="196" y="431" width="157" height="48">
+			<text font="graffiti19" align="c">ui_mm_cancel</text>
+			<texture>ui_button_main03</texture>
+            <text_color>
+				<e r="227" g="199" b="178"/>
+				<t r="180" g="153" b="155"/>
+				<d r="106" g="95" b="91"/>
+				<h r="0" g="0" b="0"/>
+            </text_color>
+		</btn_cancel>
+		
+		<frame x="75" y="45" width="690" height="387">
+			<texture>ui_tablist_textbox</texture>		
+		</frame>
+	</main_dialog>
+
+
+	<challenges>
+		<scroll_v x="-4" y="5" width="690" height="376" right_ident="0" left_ident="0" top_indent="0" bottom_indent="0" vert_interval="0" always_show_scroll="0"/>
+		<item width="690" height="180"/>
+		
+		<picture x="21" y="21" width="128" height="128">
+			<texture width="128" height="128">ui\ui_noise</texture>
+		</picture>
+		<name x="154" y="21" width="490" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" vert_align="t" align="l"></text>
+		</name>
+		<desc x="154" y="43" width="490" height="106" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" vert_align="t" align="l"></text>
+		</desc>
+		<state x="21" y="150" width="590" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" vert_align="t" align="l">Test</text>
+		</state>
+    </challenges>
+
+	<input_legend x="0" y="720" width="1024" height="50">
+		<scroll_area_margins left="30" right="30" top="0" bottom="0"/>
+		<text align="c" vert_align="c" font="graffiti22" color="ilegendtext"/>
+	</input_legend>
+</w>

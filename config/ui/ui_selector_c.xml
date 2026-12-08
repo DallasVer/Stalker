@@ -1,0 +1,66 @@
+<w>
+	<action_sounds>
+		<snd_open>interface\inv_open</snd_open>
+		<snd_close>interface\inv_close</snd_close>
+		<snd_item_to_slot>interface\inv_slot</snd_item_to_slot>
+		<snd_item_to_belt>interface\inv_belt</snd_item_to_belt>
+		<snd_item_to_ruck>interface\inv_ruck</snd_item_to_ruck>
+		<snd_properties>interface\inv_properties</snd_properties>
+		<snd_drop_item>interface\inv_drop</snd_drop_item>
+		<snd_attach_addon>interface\inv_attach_addon</snd_attach_addon>
+		<snd_detach_addon>interface\inv_detach_addon</snd_detach_addon>
+		<snd_item_use>interface\inv_slot</snd_item_use>
+		<snd_item_switch>interface\console\menu_switch</snd_item_switch>
+		<snd_contex_switch>interface\console\menu_decline</snd_contex_switch>
+	</action_sounds>
+	
+	<input_legend x="0" y="720" width="1024" height="50">
+		<scroll_area_margins left="30" right="30" top="0" bottom="0"/>
+		<text align="c" vert_align="c" font="graffiti22" color="ilegendtext"/>
+	</input_legend>
+
+	<ui_c_navi_inventory>
+		<wnd_selector_info wnd="BagList"		wnd_l="AutomaticList" />
+		
+		<wnd_selector_info wnd="AutomaticList"	wnd_l="OutfitList"	wnd_r="BagList"			wnd_t=""				wnd_b=""/>
+		<wnd_selector_info wnd="OutfitList"		wnd_l="BeltList"	wnd_r="AutomaticList"	wnd_t="DetectorList"	wnd_b="PistolList" />
+		<wnd_selector_info wnd="PistolList"		wnd_l="BeltList"	wnd_r="AutomaticList"	wnd_t="OutfitList"		wnd_b=""/>
+		<wnd_selector_info wnd="DetectorList"	wnd_l="BeltList"	wnd_r="AutomaticList"	wnd_t=""				wnd_b="OutfitList"/>
+		<wnd_selector_info wnd="BeltList"		wnd_l=""			wnd_r="OutfitList"		wnd_t=""				wnd_b=""/>
+	</ui_c_navi_inventory>
+	
+	<ui_c_navi_deadbody>
+		<wnd_selector_info wnd="BagList"			wnd_l="AutomaticList"		wnd_r=""				wnd_t=""				wnd_b=""/>
+		<wnd_selector_info wnd="DeadBodyBagList"	wnd_l=""					wnd_r="BeltList"		wnd_t=""				wnd_b=""/>
+		
+		<wnd_selector_info wnd="AutomaticList"		wnd_l="OutfitList"			wnd_r="BagList"			wnd_t=""				wnd_b=""/>
+		<wnd_selector_info wnd="OutfitList"			wnd_l="BeltList"			wnd_r="AutomaticList"	wnd_t="DetectorList"	wnd_b="PistolList" />
+		<wnd_selector_info wnd="PistolList"			wnd_l="BeltList"			wnd_r="AutomaticList"	wnd_t="OutfitList"		wnd_b=""/>
+		<wnd_selector_info wnd="DetectorList"		wnd_l="BeltList"			wnd_r="AutomaticList"	wnd_t=""				wnd_b="OutfitList"/>
+		<wnd_selector_info wnd="BeltList"			wnd_l="DeadBodyBagList" 	wnd_r="OutfitList"		wnd_t=""				wnd_b=""/>
+	</ui_c_navi_deadbody>
+	
+	<ui_c_navi_trade>
+		<wnd_selector_info wnd="AutomaticList"	wnd_l="OutfitList"				wnd_r="TradeActorList"	wnd_t=""				wnd_b=""/>
+		<wnd_selector_info wnd="OutfitList"		wnd_l="BeltList"				wnd_r="AutomaticList"	wnd_t="DetectorList"	wnd_b="PistolList" />
+		<wnd_selector_info wnd="PistolList"		wnd_l="BeltList"				wnd_r="AutomaticList"	wnd_t="OutfitList"		wnd_b=""/>
+		<wnd_selector_info wnd="DetectorList"	wnd_l="BeltList"				wnd_r="AutomaticList"	wnd_t=""				wnd_b="OutfitList"/>
+		<wnd_selector_info wnd="BeltList"		wnd_l="TradePartnerList"		wnd_r="OutfitList"		wnd_t=""				wnd_b=""/>
+
+		<wnd_selector_info wnd="TradePartnerList"		wnd_l=""					wnd_r="BeltList"			wnd_t=""					wnd_b="TradePartnerBagList"/>
+		<wnd_selector_info wnd="TradePartnerBagList"	wnd_l=""					wnd_r="TradeActorBagList"	wnd_t="TradePartnerList"	wnd_b=""/>
+		<wnd_selector_info wnd="TradeActorList"			wnd_l="AutomaticList"		wnd_r=""					wnd_t=""					wnd_b="TradeActorBagList"/>
+		<wnd_selector_info wnd="TradeActorBagList"		wnd_l="TradePartnerBagList"	wnd_r=""					wnd_t="TradeActorList"		wnd_b=""/>
+	</ui_c_navi_trade>
+	
+	<ui_c_navi_upgrade>
+		<wnd_selector_info wnd="BagList"		wnd_l="AutomaticList" />
+		
+		<wnd_selector_info wnd="AutomaticList"	wnd_l="OutfitList"	wnd_r="BagList"			wnd_t=""				wnd_b=""/>
+		<wnd_selector_info wnd="OutfitList"		wnd_l="BeltList"	wnd_r="AutomaticList"	wnd_t="DetectorList"	wnd_b="PistolList" />
+		<wnd_selector_info wnd="PistolList"		wnd_l="BeltList"	wnd_r="AutomaticList"	wnd_t="OutfitList"		wnd_b=""/>
+		<wnd_selector_info wnd="DetectorList"	wnd_l="BeltList"	wnd_r="AutomaticList"	wnd_t=""				wnd_b="OutfitList"/>
+		<wnd_selector_info wnd="BeltList"		wnd_l=""			wnd_r="OutfitList"		wnd_t=""				wnd_b=""/>
+	</ui_c_navi_upgrade>
+
+</w>

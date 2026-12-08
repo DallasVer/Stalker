@@ -1,0 +1,91 @@
+<w>
+	<background x="0" y="0" width="1024" height="768">
+		<texture ng_ratio="2">ui\ui_static_mm_back_03</texture>
+	</background>
+
+	<back_video_orbis x="0" y="0" width="1024" height="768" stretch="1">
+		<texture x="0" y="0" width="1920" height="1080">ui\ui_mm_options_back_new</texture>
+	</back_video_orbis>
+
+	<back_video x="214" y="0" width="810" height="430" stretch="1">
+		<texture x="0" y="0" width="1024" height="430">ui\ui_mm_window_back_crop</texture>
+	</back_video>
+
+	<rug_video x="334" y="425" width="96" height="256" stretch = "1">
+		<texture>ui\ui_mm_rug02</texture>
+	</rug_video>
+
+	<main_dialog ui_scale_y_offset="5">
+		<dialog x="112" y="350" width="600" height="350" stretch="1">
+			<texture>ui_menu_options_dlg</texture>
+		</dialog>
+
+		<btn_code x="40" y="700" width="108" height="35" stretch="1">
+			<text font="letterica25" align="c">CODE</text>
+			<texture>ui_button_main02</texture>
+			<text_color>
+				<e r="170" g="170" b="170"/>
+			</text_color>
+		</btn_code>
+		<btn_accept x="240" y="700" width="108" height="35" stretch="1">
+			<text font="letterica25" align="c">ui_mm_apply</text>
+			<texture>ui_button_main02</texture>
+			<text_color>
+				<e r="170" g="170" b="170"/>
+			</text_color>
+		</btn_accept>
+		<btn_cancel x="440" y="700" width="108" height="35" stretch="1">
+			<text font="letterica25" align="c">ui_mm_cancel</text>
+			<texture>ui_button_main02</texture>
+			<text_color>
+				<e r="170" g="170" b="170"/>
+			</text_color>
+		</btn_cancel>
+
+		<frame x="75" y="20" width="490" height="310">
+			<texture>ui_tablist_textbox</texture>
+		</frame>
+
+		<email_text x="20" y="15" width="360" height="25" complex_mode="1">
+			<text r="170" g="170" b="170" font="letterica25" align="l">Text</text>
+		</email_text>
+		<email x="20" y="50" width="360" height="25" max_symb_count="100">
+			<texture>ui_linetext_e</texture>
+			<text font="letterica25" r="240" g="217" b="182"/>
+		</email>
+
+		<code_text x="20" y="90" width="360" height="25" complex_mode="1">
+			<text r="170" g="170" b="170" font="letterica25" align="l">Text</text>
+		</code_text>
+		<code x="20" y="125" width="100" height="25" max_symb_count="5">
+			<texture>ui_linetext_e</texture>
+			<text font="letterica25" r="240" g="217" b="182"/>
+		</code>
+	</main_dialog>
+
+
+	<modsList>
+		<scroll_v x="-4" y="5" width="690" height="526" right_ident="0" left_ident="0" top_indent="0" bottom_indent="0" vert_interval="0" always_show_scroll="1"/>
+		<item width="690" height="180"/>
+
+		<picture x="21" y="21" width="128" height="128">
+			<texture width="128" height="128">ui\ui_noise</texture>
+		</picture>
+		<name x="154" y="21" width="490" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" vert_align="t" align="l"></text>
+		</name>
+		<desc x="154" y="43" width="490" height="106" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" vert_align="t" align="l"></text>
+		</desc>
+		<state x="21" y="150" width="590" height="21" complex_mode="1">
+			<text font="letterica16" r="215" g="195" b="170" vert_align="t" align="l">Test</text>
+		</state>
+	</modsList>
+
+	<input_legend x="0" y="720" width="1024" height="50">
+		<scroll_area_margins left="30" right="30" top="0" bottom="0"/>
+		<text align="c" vert_align="c" font="graffiti22" color="ilegendtext"/>
+	</input_legend>
+</w>
+
+
