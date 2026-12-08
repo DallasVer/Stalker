@@ -1,0 +1,16 @@
+[logic]
+active = mob_home1
+
+[mob_home1]
+path_home = mil_monster_home1
+home_min_radius = 5
+home_max_radius = 10
+panic = 0
+on_info = {+mil_freedom_defend_lager_2} mob_home2
+
+[mob_home2]
+path_home = mil_monster_home2
+home_min_radius = 15
+home_max_radius = 25
+aggressive_home
+panic = 0
