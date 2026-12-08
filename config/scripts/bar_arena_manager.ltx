@@ -1,0 +1,27 @@
+ [logic]
+ active = walker@job
+;combat_ignore = combat_ignore
+ 
+ [walker@job]
+ path_walk = bar_arena_man_walk
+ path_look = bar_arena_man_look
+ meet = meet@job
+ combat_ignore_cond = {-bar_dolg_territory_kill} true, {+bar_dolg_territory_kill} false, {=actor_enemy} false	; MTB-Damian.Romanik [JUD-920]: Fix for the blocker
+ ; MTB-Damian.Romanik [JUD-1012] Start: Sets arnie to invulnerable state when fight is about to start and disables it after
+ on_info = {+bar_arena_fight !get_invulnerable} %=set_invulnerable(true)%
+ on_info2 = {-bar_arena_fight =get_invulnerable} %=set_invulnerable(false)%
+  ; MTB-Damian.Romanik [JUD-1012] End: Sets arnie to invulnerable state when fight is about to start and disables it after
+;danger = danger_condition
+ 
+ [meet@job]
+ meet_state = 10 | wait
+ meet_state_wpn = 10 | wait
+ victim = 10 | actor
+ victim_wpn = 10 | actor
+ use = true
+ use_wpn = true
+ meet_dialog = bar_arena_man_start
+ 
+;[danger_condition]
+;ignore_distance = 0
+ 

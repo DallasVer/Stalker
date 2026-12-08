@@ -1,0 +1,29 @@
+[logic]
+active = sr_idle@respawn1
+
+; MTB-Damian.Romanik [JUD-344] Start: Logic for making sure that every npc is set to enemy
+
+[sr_idle@enemy_logic]
+on_info = {=bar_territory_make_enemy} %=bar_territory_make_enemy%
+
+[sr_idle@respawn1]:sr_idle@enemy_logic
+on_actor_inside = {~33} sr_idle@respawn2 %+bar_bar_square_1_state_1%, {~66} sr_idle@respawn2 %+bar_bar_square_1_state_2%, sr_idle@respawn2 %+bar_bar_square_1_state_3%
+
+[sr_idle@respawn2]:sr_idle@enemy_logic
+on_actor_inside = {~33} sr_idle@respawn3 %+bar_bar_square_2_state_1%, {~66} sr_idle@respawn3 %+bar_bar_square_2_state_2%, sr_idle@respawn3 %+bar_bar_square_2_state_3%
+
+[sr_idle@respawn3]:sr_idle@enemy_logic
+on_actor_inside = {~33} sr_idle@idle1 %+bar_bar_square_3_state_1%, {~66} sr_idle@idle1 %+bar_bar_square_3_state_2%, sr_idle@idle1 %+bar_bar_square_3_state_3%
+
+
+
+[sr_idle@idle1]:sr_idle@enemy_logic
+on_actor_outside = sr_idle@idle2 %-bar_bar_square_1_state_1 -bar_bar_square_1_state_2 -bar_bar_square_1_state_3%
+
+[sr_idle@idle2]:sr_idle@enemy_logic
+on_actor_outside = sr_idle@idle3 %-bar_bar_square_2_state_1 -bar_bar_square_2_state_2 -bar_bar_square_2_state_3%
+
+[sr_idle@idle3]:sr_idle@enemy_logic
+on_actor_outside = sr_idle@respawn1 %-bar_bar_square_3_state_1 -bar_bar_square_3_state_2 -bar_bar_square_3_state_3%
+
+; MTB-Damian.Romanik [JUD-344] End: Logic for making sure that every npc is set to enemy
