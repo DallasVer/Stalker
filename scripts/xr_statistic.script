@@ -1,0 +1,801 @@
+-- MTB-Damian.Romanik [JUD-721] Start: Functions for making sure that achievements will not be unlocked retroactively
+local hasInfoList = {}
+
+function hasTheInfoCheck(names)
+	local toReturn = true
+	local list = 0
+	local allUnlocked = true
+
+	for i = 1, #names do
+		local dontHave = false
+		local info = has_alife_info(names[i])
+
+		if hasInfoList[names[i]] == nil then
+			hasInfoList[names[i]] = info
+			dontHave = false
+		else
+			dontHave = not hasInfoList[names[i]]
+		end
+
+		if hasInfoList[names[i]] then
+			list = list + 1
+		end
+
+		if toReturn then
+			toReturn = dontHave and info
+		end
+
+		if not info then
+			allUnlocked = false
+		end
+	end
+
+	if (not toReturn) and allUnlocked and (list ~= #names) then
+		toReturn = true
+	end
+
+	return toReturn
+end
+-- MTB-Damian.Romanik [JUD-721] Stop: Functions for making sure that achievements will not be unlocked retroactively
+
+-- MTB-Damian.Romanik [JUD-382] Start: List of artefact clsids for checking type of item
+local artefact_classes = {
+		[clsid.art_bast_artefact] 		= true,
+		[clsid.art_black_drops] 		= true,
+		[clsid.art_dummy] 				= true,
+		[clsid.art_electric_ball] 		= true,
+		[clsid.art_faded_ball] 			= true,
+		[clsid.art_galantine] 			= true,
+		[clsid.art_gravi] 				= true,
+		[clsid.art_gravi_black] 		= true,
+		[clsid.art_mercury_ball] 		= true,
+		[clsid.art_needles] 			= true,
+		[clsid.art_rusty_hair] 			= true,
+		[clsid.art_thorn] 				= true,
+		[clsid.art_zuda] 				= true,
+		[clsid.artefact] 				= true,
+		[clsid.artefact_s] 				= true}
+
+function checkIsArtefact(item)
+	return artefact_classes[get_clsid(item)] == true
+end
+-- MTB-Damian.Romanik [JUD-382] End
+
+local killCountProps = {
+	neutral_novice = 1, neutral_experienced = 2, neutral_veteran = 3, neutral_master = 4,
+	monolith_novice = 1, monolith_experienced = 2, monolith_veteran = 3, monolith_master = 4,
+	military_novice = 1, military_experienced = 2, military_veteran = 3, military_master = 4,
+	killer_novice = 1, killer_experienced = 2, killer_veteran = 3, killer_master = 4,
+	ecolog_novice = 1, ecolog_experienced = 2, ecolog_veteran = 3, ecolog_master = 4,
+	dolg_novice = 1, dolg_experienced = 2, dolg_veteran = 3, dolg_master = 4,
+	freedom_novice = 1, freedom_experienced = 2, freedom_veteran = 3, freedom_master = 4,
+	bandit_novice = 1, bandit_experienced = 2, bandit_veteran = 3, bandit_master = 4,
+	zombied_novice = 1, zombied_experienced = 2, zombied_veteran = 3, zombied_master = 4,
+	
+	tushkano_weak = 1,
+	flesh_weak = 1, flesh_normal = 2, flesh_strong = 3,
+	boar_weak = 1, boar_normal = 2, boar_strong = 3,
+	dog_weak = 1, dog_normal = 2, dog_strong = 3,
+	pseudodog_weak = 1, pseudodog_normal = 2, pseudodog_strong = 3,
+	psy_dog_weak = 1, psy_dog_normal = 2, psy_dog_strong = 3,
+	snork_weak = 2, snork_normal = 3, snork_strong = 4,
+	poltergeist_weak = 2,
+	pseudo_gigant_weak = 4,
+	controller_weak = 4,
+	bloodsucker_weak = 1, bloodsucker_normal = 2, bloodsucker_strong = 3
+}
+
+-- MTB-Damian.Romanik [JUD-382] Start: List of mutant clsids for checking type of npc
+local mutantList = {
+	[clsid.tushkano_s    ] = 0,
+	[clsid.flesh_s       ] = 1,
+	[clsid.boar_s        ] = 2,
+	[clsid.dog_s         ] = 3,
+	[clsid.pseudodog_s   ] = 4,
+	[clsid.psy_dog_s     ] = 4,
+	[clsid.psy_dog_phantom_s] = 4,
+	[clsid.snork_s       ] = 5,
+	[clsid.poltergeist_s ] = 6,
+	[clsid.gigant_s      ] = 7,
+	[clsid.controller_s  ] = 8,
+	[clsid.bloodsucker_s ] = 9
+}
+-- MTB-Damian.Romanik [JUD-382] End
+
+local sect_alias = {	
+	tushkano_normal = "tushkano_weak", tushkano_strong = "tushkano_weak",
+	poltergeist_normal = "poltergeist_weak", poltergeist_strong = "poltergeist_weak",
+	pseudo_gigant_normal = "pseudo_gigant_weak", pseudo_gigant_strong = "pseudo_gigant_weak",
+	controller_normal = "controller_weak", controller_strong = "controller_weak",
+	psy_dog_weak = "psy_dog", psy_dog_normal = "psy_dog", psy_dog_strong = "psy_dog", rad_psy_dog = "psy_dog"
+}
+
+monster_classes = {
+			[clsid.tushkano_s    ] = "tushkano",
+			[clsid.flesh_s       ] = "flesh",
+			[clsid.boar_s        ] = "boar",
+			[clsid.dog_s         ] = "dog",
+			[clsid.pseudodog_s   ] = "pseudodog",
+			[clsid.psy_dog_s     ] = "psy_dog",
+			[clsid.psy_dog_phantom_s] = "NIL",
+			[clsid.snork_s       ] = "snork",
+			[clsid.poltergeist_s ] = "poltergeist",
+			[clsid.gigant_s      ] = "pseudo_gigant",
+			[clsid.controller_s  ] = "controller",
+			[clsid.bloodsucker_s ] = "bloodsucker"
+		}	
+
+-- MTB-Damian.Romanik [JUD-382] Start: Function that checks is npc an mutant
+function checkIsMutant(sect)
+	return mutantList[sect] ~= nil
+end
+-- MTB-Damian.Romanik [JUD-382] End
+
+function addKillCount(npc)
+	local props, sect = getNpcType(npc)
+	if props == nil then
+		return
+	end
+
+	local sect_name
+	if sect_alias[sect] ~= nil then
+		sect_name = sect_alias[sect]
+	else
+		sect_name = sect
+	end
+
+	if killCountProps[sect_name] == nil then
+--'		print_table(sect_alias)
+--'		abort("Statistic ERROR: required section [%s] not present, based [%s]", tostring(sect_name), tostring(sect))
+		return
+	end
+	actor_stats.add_points(props, sect_name, 1, killCountProps[sect_name])
+	db.actor:set_character_rank(db.actor:character_rank() + killCountProps[sect_name])
+	
+	-- MTB-Damian.Romanik [JUD-382] Start: Part of code for increasing killcount for achievements
+	if checkIsMutant(get_clsid(npc)) then
+		inc_achievement_counter("hunting_season", 1)
+		check_achievement_mask("zone_safari", mutantList[get_clsid(npc)], true)
+	else
+		inc_achievement_counter("killer", 1)
+	end
+	-- MTB-Damian.Romanik [JUD-382] End
+end
+
+-- mtb-damian.romanik [JUD-382] Start: Function for elimination of reusing part of code
+function unlock_achivment(id, achv_name)
+	if not is_trophy_unlocked(id) then
+		unlock_trophy(id)
+		-- MTB-Damian.Romanik [JP2-382] Start: NX64 achievements implementation
+		if get_platform_id() == platform_ids.PLATFORM_NX64 then
+			local name = game.translate_string(achv_name)
+			local unlocked_string = game.translate_string("st_sp_achievement_popup")
+
+			local ach_text = unlocked_string .. name
+
+			news_manager.send_tip(db.actor, ach_text, nil, "achv_"..id, nil, nil)
+		end
+		-- MTB-Damian.Romanik [JP2-382] End: NX64 achievements implementation
+	end
+end
+-- mtb-damian.romanik [JUD-382] End
+
+function getNpcType(npc)
+	if IsStalker(npc) then
+		local community = "neutral"
+		if npc:character_community() == "monolith" then
+			community = "monolith"
+		elseif npc:character_community() == "military" then
+			community = "military"
+		elseif npc:character_community() == "killer" then
+			community = "killer"
+		elseif npc:character_community() == "ecolog" then
+			community = "ecolog"
+		elseif npc:character_community() == "dolg" then
+			community = "dolg"
+		elseif npc:character_community() == "freedom" then
+			community = "freedom"
+		elseif npc:character_community() == "bandit" then
+			community = "bandit"
+		elseif npc:character_community() == "zombied" then
+			community = "zombied"
+		end
+		local rank = ranks.get_obj_rank_name(npc)
+		return "stalkerkills", community.."_"..rank
+	else
+		local community = monster_classes[get_clsid(npc)]
+		if community == nil then
+			abort("Statistic ERROR: cannot find monstr class for [%s]", npc:name())
+		end
+		if community == "NIL" then
+			return nil,nil
+		end
+		
+		local rank = ranks.get_obj_rank_name(npc)
+		return "monsterkills", community.."_"..rank
+	end	
+end
+
+-- mtb-bartlomiej.kunikowski Start : [ACHIEVEMENTS] Add achievements for all games
+-- mtb-damian.romanik [JUD-382] Start: Achievements implementation
+
+function check_is_enough_of_mask_number(achievement_name, needed_number)
+	local found = 0
+
+	for i = 31, 0, -1 do
+		if get_achievement_mask(achievement_name, i) then
+			found = found + 1
+		end
+		if found >= needed_number then
+			return true
+		end
+	end
+
+	return false
+end
+
+function game_has_been_ended()
+	if has_alife_info("sar2_monolith_miracle")
+		or has_alife_info("oso_real_end")
+		or has_alife_info("aes2_final_movie")
+	then
+		return true
+	end
+	return false
+end
+
+function explorer_of_the_zone_functor()
+	if game_has_been_ended() then
+		unlock_achivment("explorer_of_the_zone", "st_sp_soc_achievement_new_1_name")
+		return true
+	end
+
+	return false
+end
+
+function sidorovichs_apprentice_functor()
+	local diff_level = level.get_game_difficulty()
+
+	if game_has_been_ended()
+		and diff_level >= 0
+	then
+		unlock_achivment("sidorovichs_apprentice", "st_sp_soc_achievement_new_2_name")
+		return true
+	end
+
+	return false
+end
+
+function in_the_zone_functor()
+	local diff_level = level.get_game_difficulty()
+
+	if game_has_been_ended() 
+		and diff_level >= 1
+	then
+		unlock_achivment("in_the_zone", "st_sp_soc_achievement_new_3_name")
+		return true
+	end
+
+	return false
+end
+
+function survived_functor()
+	local diff_level = level.get_game_difficulty()
+
+	if game_has_been_ended() 
+		and diff_level >= 2
+	then
+		unlock_achivment("survived", "st_sp_soc_achievement_new_4_name")
+		return true
+	end
+
+	return false
+end
+
+function the_wish_granter_functor()
+	if has_alife_info("sar2_monolith_miracle") then
+		unlock_achivment("the_wish_granter", "st_sp_soc_achievement_new_5_name")
+		return true
+	end
+
+	return false
+end
+
+function too_good_to_be_true_functor()
+	if hasTheInfoCheck({"oso_real_end"}) or hasTheInfoCheck({"aes2_final_movie"})
+	then
+		unlock_achivment("too_good_to_be_true", "st_sp_soc_achievement_new_6_name")
+		return true
+	end
+	return false
+end
+
+function youre_finally_awake_functor()
+	if hasTheInfoCheck({"tutorial_wounded_start"}) then
+		unlock_achivment("youre_finally_awake", "st_sp_soc_achievement_new_7_name")
+		return true
+	end
+
+	return false
+end
+
+function no_loner_stands_alone_functor()
+	if hasTheInfoCheck({"gar_hellcar_thanks"}) then
+		unlock_achivment("no_loner_stands_alone", "st_sp_soc_achievement_new_8_name")
+		return true
+	end
+
+	return false
+end
+
+function the_man_cave_functor()
+	if hasTheInfoCheck({"agr_find_gunslinger_cache_found"}) then
+		unlock_achivment("the_man_cave", "st_sp_soc_achievement_new_9_name")
+		return true
+	end
+	
+	return false
+end
+
+function explore_and_protect_functor()
+	local kruglov = alife():object("bar_ecolog_professor")
+	local kruglov2 = alife():object("yan_scientist_help")		-- MTB-Damian.Romanik [JUD-1124]: There is two Kruglovs...
+
+	if hasTheInfoCheck({"yan_find_scientist_done"})
+		and kruglov ~= nil
+		and kruglov:alive()
+		-- MTB-Damian.Romanik [JUD-1124] Start: Checks for second Kruglov
+		and kruglov2 ~= nil
+		and kruglov2:alive()
+		-- MTB-Damian.Romanik [JUD-1124] End: Checks for second Kruglov
+	then
+		unlock_achivment("explore_and_protect", "st_sp_soc_achievement_new_10_name")
+		return true
+	end
+
+	return false
+end
+
+function lab_rat_functor()
+	if hasTheInfoCheck({"yan_find_vasilyev_start"}) then
+		unlock_achivment("lab_rat", "st_sp_soc_achievement_new_11_name")
+		return true
+	end
+
+	return false
+end
+
+function legendary_armor_functor()
+	if get_achievement_mask("legendary_armor", 0) then
+		unlock_achivment("legendary_armor", "st_sp_soc_achievement_new_12_name")
+		return true
+	end
+	return false
+end
+
+function get_out_of_here_stalker_functor()
+	if hasTheInfoCheck({"esc_find_doctor_start"}) then
+		unlock_achivment("get_out_of_here_stalker", "st_sp_soc_achievement_new_13_name")
+		return true
+	end
+	
+	return false
+end
+
+function follow_your_steps_functor()
+	if hasTheInfoCheck({"esc_find_doctor_done"}) then
+		unlock_achivment("follow_your_steps", "st_sp_soc_achievement_new_14_name")
+		return true
+	end
+
+	return false
+end
+
+function stoic_functor()
+	if hasTheInfoCheck({"sar_finish_decoding"}) then
+		unlock_achivment("stoic", "st_sp_soc_achievement_new_15_name")
+		return true
+	end
+
+	return false
+end
+
+function im_all_but_certain_it_was_functor()
+	if hasTheInfoCheck({"aes2_teleport_trader"}) then
+		unlock_achivment("im_all_but_certain_it_was", "st_sp_soc_achievement_new_16_name")
+		return true
+	end
+
+	return false
+end
+
+function knock_knock_functor()
+	if get_achievement_mask("knock_knock", 0) then
+		unlock_achivment("knock_knock", "st_sp_soc_achievement_new_17_name")
+		return true
+	end
+
+	return false
+end
+
+function freedom_vs_duty_functor()
+	local player = db.actor
+	if player ~= nil then
+
+		if relation_registry.community_goodwill ("freedom", player:id()) < -500
+			or relation_registry.community_goodwill ("freedom", player:id()) > 500
+			or relation_registry.community_goodwill ("dolg", player:id()) < -500
+			or relation_registry.community_goodwill ("dolg", player:id()) > 500
+			or hasTheInfoCheck({"mil_dolg_task_final"})
+			or hasTheInfoCheck({"mil_lukash_job_complete"})
+			or hasTheInfoCheck({"mil_scull_dead_by_player"})
+		then
+			unlock_achivment("freedom_vs_duty", "st_sp_soc_achievement_new_18_name")
+			return true
+		end
+	end
+
+	return false
+end
+
+function sentry_functor()
+	if hasTheInfoCheck({"escape_lager_complete"}) then
+		unlock_achivment("sentry", "st_sp_soc_achievement_new_19_name")
+		return true
+	end
+
+	return false
+end
+
+function the_worst_stalker_in_the_zone_functor()
+	local tolik = alife():object("esc_vagon_wounded")
+
+	if tolik ~= nil then
+
+		if not tolik:alive() 
+			and not has_alife_info("esc_vagon_dead") 
+		then
+			db.actor:give_info_portion("esc_vagon_dead")
+		end
+
+		if hasTheInfoCheck({"esc_vagon_dead"})
+			and not has_alife_info("tutorial_wounded_help")
+		then
+			unlock_achivment("the_worst_stalker_in_the_zone", "st_sp_soc_achievement_new_20_name")
+			return true
+		end
+	end
+
+	return false
+end
+
+function a_decent_start_functor()
+	if hasTheInfoCheck({"tutorial_wounded_help"}) then
+		unlock_achivment("a_decent_start", "st_sp_soc_achievement_new_21_name")
+		return true
+	end
+
+	return false
+end
+
+function headhunter_functor()
+	local deserter = alife():object("agr_ratcatcher")
+	local player = db.actor
+
+	if player ~= nil then
+		local player_pos = player:position()
+
+		if deserter ~= nil
+			and level.name() == "l03_agroprom"
+			and (
+				player_pos:distance_to(deserter.position) < 3
+				or not deserter:alive()
+			)
+		then
+			unlock_achivment("headhunter", "st_sp_soc_achievement_new_22_name")
+			return true
+		end
+	end
+
+	return false
+end
+
+function gladiator_functor()
+	if hasTheInfoCheck({"bar_arena_fight_1_done", "bar_arena_fight_2_done", "bar_arena_fight_3_done", "bar_arena_fight_4_done", "bar_arena_fight_5_done", "bar_arena_fight_6_done", "bar_arena_fight_7_done", "bar_arena_fight_8_done"})
+	then
+		unlock_achivment("gladiator", "st_sp_soc_achievement_new_23_name")
+		return true
+	end
+
+	return false
+end
+
+function law_and_order_functor()
+	if 
+		hasTheInfoCheck({"gar_dm_bandit1_dead", "gar_dm_bandit2_dead", "gar_dm_bandit3_dead"}) 
+		and not has_alife_info("gar_dm_novice_dead")
+	then
+		unlock_achivment("law_and_order", "st_sp_soc_achievement_new_24_name")
+		return true
+	end
+
+	return false
+end
+
+function the_door_vinci_code_functor()
+	if hasTheInfoCheck({"rad_code_door_unlocked"}) then
+		unlock_achivment("the_door_vinci_code", "st_sp_soc_achievement_new_25_name")
+		return true
+	end
+
+	return false
+end
+
+function weapon_of_the_future_functor()
+	if get_achievement_mask("weapon_of_the_future", 0) then
+		unlock_achivment("weapon_of_the_future", "st_sp_soc_achievement_new_26_name")
+		return true
+	end
+
+	return false
+end
+
+function stalker_legend_functor()
+	if check_is_enough_of_mask_number("stalker_legend", 14) then
+		unlock_achivment("stalker_legend", "st_sp_soc_achievement_new_27_name")
+		return true
+	end
+
+	return false
+end
+
+function hiker_functor()
+	if get_achievement_mask("hiker", 0) then
+		unlock_achivment("hiker", "st_sp_soc_achievement_new_28_name")
+		return true
+	end
+
+	return false
+end
+
+function fanged_armor_functor()
+	if get_achievement_mask("fanged_armor", 0) then
+		unlock_achivment("fanged_armor", "st_sp_soc_achievement_new_29_name")
+		return true
+	end
+
+	return false
+end
+
+function moles_weapon_functor()
+	if get_achievement_mask("moles_weapon", 0) then
+		unlock_achivment("moles_weapon", "st_sp_soc_achievement_new_30_name")
+		return true
+	end
+
+	return false
+end
+
+function terminator_functor()
+	if get_achievement_mask("terminator", 0) then
+		unlock_achivment("terminator", "st_sp_soc_achievement_new_31_name")
+		return true
+	end
+
+	return false
+end
+
+function the_smile_of_martha_functor()
+	if get_achievement_mask("the_smile_of_martha", 0) then
+		unlock_achivment("the_smile_of_martha", "st_sp_soc_achievement_new_32_name")
+		return true
+	end
+
+	return false
+end
+
+function zone_safari_functor()
+	if check_is_enough_of_mask_number("zone_safari", 10) then
+		unlock_achivment("zone_safari", "st_sp_soc_achievement_new_33_name")
+		return true
+	end
+
+	return false
+end
+
+function hunting_season_functor()
+	if get_achievement_counter("hunting_season") >= 250 then
+		unlock_achivment("hunting_season", "st_sp_soc_achievement_new_34_name")
+		return true
+	end
+
+	return false
+end
+
+function killer_functor()
+	if get_achievement_counter("killer") >= 500 then
+		unlock_achivment("killer", "st_sp_soc_achievement_new_35_name")
+		return true
+	end
+
+	return false
+end
+
+function garland_functor()
+	local found_artefacts = 0
+	local function lookForItem(npc, item)
+		if checkIsArtefact(item) then
+			found_artefacts = found_artefacts + 1
+		end
+	end
+
+	local player = db.actor
+
+	if player ~=nil then
+		player:iterate_belt(lookForItem, nil)
+
+		if found_artefacts >= 5 then
+			unlock_achivment("garland", "st_sp_soc_achievement_new_36_name")
+			return true
+		end
+	end
+
+	return false
+end
+
+function im_done_with_drinking_for_good_functor()
+	if get_achievement_counter("im_done_with_drinking_for_good") >= 25 then
+		unlock_achivment("im_done_with_drinking_for_good", "st_sp_soc_achievement_new_37_name")
+		return true
+	end
+
+	return false
+end
+
+function bread_expert_functor()
+	if get_achievement_counter("bread_expert") >= 25 then
+		unlock_achivment("bread_expert", "st_sp_soc_achievement_new_38_name")
+		return true
+	end
+
+	return false
+end
+
+function boltman_functor()
+	if check_is_enough_of_mask_number("boltman", 5) then
+		unlock_achivment("boltman", "st_sp_soc_achievement_new_39_name")
+		return true
+	end
+
+	return false
+end
+
+function the_last_mammoth_in_the_zone_functor()
+	if hasTheInfoCheck({"val_rob_buying"}) then
+		unlock_achivment("the_last_mammoth_in_the_zone", "st_sp_soc_achievement_new_40_name")
+		return true
+	end
+
+	return false
+end
+
+-- MTB-Damian.Romanik [JUD-382]: The function looks a little bit weird but it works (It just works)
+function meet_the_creator_functor()
+	local player = db.actor
+
+	if player ~= nil then
+		local playerPos = player:position()
+		local photoPos = vector()
+
+		photoPos.x = 28
+		photoPos.y = -13
+		photoPos.z = 40
+
+		if playerPos:distance_to(photoPos) < 2 
+			and level.name() == "l04u_labx18"
+		then
+			unlock_achivment("meet_the_creator", "st_sp_soc_achievement_new_41_name")
+			return true
+		end
+	end
+
+	return false
+end
+
+function your_dogstiny_functor()
+	if get_achievement_counter("your_dogstiny") >= 20 then
+		unlock_achivment("your_dogstiny", "st_sp_soc_achievement_new_42_name")
+		return true
+	end
+
+	return false
+end
+
+function maximum_endurance_functor()
+	local found_sparkler = false
+	local found_flash = false
+	local found_moonlight = false
+	local function lookForItem(npc, item)
+		if checkIsArtefact(item) then
+			local s_name = item:section()			-- MTB-Damian.Romanik [JUD-438]: Changed section_name() to section()
+			if s_name=="af_electra_sparkler" then
+				found_sparkler = true
+			end
+			if s_name=="af_electra_flash" then
+				found_flash = true
+			end
+			if s_name=="af_electra_moonlight" then
+				found_moonlight = true
+			end
+		end
+	end
+
+	local player = db.actor
+
+	if player ~= nil then
+		player:iterate_belt(lookForItem, nil)
+
+		if found_sparkler
+			and found_flash
+			and found_moonlight
+		then
+			unlock_achivment("maximum_endurance", "st_sp_soc_achievement_new_43_name")
+			return true
+		end
+	end
+
+	return false
+end
+
+function party_on_the_beach_functor()
+	local found_sparkler = false
+	local found_urchin = false
+	local found_jellyfish = false
+	local found_nightStar = false
+	local function lookForItem(npc, item)
+		if checkIsArtefact(item) then
+			local s_name = item:section()			-- MTB-Damian.Romanik [JUD-438]: Changed section_name() to section()
+			if s_name=="af_electra_sparkler" then
+				found_sparkler = true
+			end
+			if s_name=="af_rusty_sea-urchin" then
+				found_urchin = true
+			end
+			if s_name=="af_medusa" then
+				found_jellyfish = true
+			end
+			if s_name=="af_night_star" then
+				found_nightStar = true
+			end
+		end
+	end
+
+	local player = db.actor
+
+	if player ~= nil then
+		player:iterate_belt(lookForItem, nil)
+
+		if found_sparkler
+			and found_urchin
+			and found_jellyfish
+			and found_nightStar
+		then
+			unlock_achivment("party_on_the_beach", "st_sp_soc_achievement_new_44_name")
+			return true
+		end
+	end
+
+	return false
+end
+
+function legend_of_the_zone_functor()
+	if check_completion() then
+		unlock_achivment("legend_of_the_zone", "st_sp_soc_achievement_new_45_name")
+		return true
+	end
+
+	return false
+end
+
+-- mtb-damian.romanik [JUD-382] End
+-- mtb-bartlomiej.kunikowski End: [ACHIEVEMENTS] Add achievements for all games
