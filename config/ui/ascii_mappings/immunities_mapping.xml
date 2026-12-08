@@ -1,0 +1,17 @@
+<w>
+    <mapping ascii="65" texture_id="ui_inv_icon_shock_immunity"/>
+    <mapping ascii="66" texture_id="ui_inv_icon_burn_immunity"/>
+    <mapping ascii="67" texture_id="ui_inv_icon_strike_immunity"/>
+    <mapping ascii="68" texture_id="ui_inv_icon_wound_immunity"/>
+    <mapping ascii="69" texture_id="ui_inv_icon_radiation_immunity"/>
+    <mapping ascii="70" texture_id="ui_inv_icon_telepatic_immunity"/>
+    <mapping ascii="71" texture_id="ui_inv_icon_chemical_burn_immunity"/>
+    <mapping ascii="72" texture_id="ui_inv_icon_explosion_immunity"/>
+    <mapping ascii="73" texture_id="ui_inv_icon_fire_wound_immunity"/>
+	
+    <mapping ascii="80" texture_id="ui_inv_icon_health_restore_speed"/>
+    <mapping ascii="81" texture_id="ui_inv_icon_radiation_restore_speed"/>
+    <mapping ascii="82" texture_id="ui_inv_icon_satiety_restore_speed"/>
+    <mapping ascii="83" texture_id="ui_inv_icon_bleeding_restore_speed"/>
+    <mapping ascii="84" texture_id="ui_inv_icon_power_restore_speed"/>
+</w>

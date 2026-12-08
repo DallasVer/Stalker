@@ -1,0 +1,5 @@
+<w>
+  <file name="ui\ui_actor_options_background">
+    <texture id="ui_actor_options_background" x="0" y="0" width="1024" height="768" ng_ratio="2"/>
+  </file>
+</w>

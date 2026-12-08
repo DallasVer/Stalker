@@ -1,0 +1,39 @@
+<w>
+	<file name="ui\ui_actor_menu">
+		<texture id="ui_inv_item_selector_lt" x="0" y="768" width="1" height="1" /><!-- TOP LEFT -->
+		<texture id="ui_inv_item_selector_t" x="1" y="768" width="62" height="1" /><!-- TOP -->
+		<texture id="ui_inv_item_selector_rt" x="63" y="768" width="1" height="1" /><!-- TOP RIGHT -->
+		<texture id="ui_inv_item_selector_l" x="0" y="769" width="1" height="62" /><!-- LEFT -->
+		<texture id="ui_inv_item_selector_back" x="1" y="769" width="62" height="62" /><!-- CENTER -->
+		<texture id="ui_inv_item_selector_r" x="63" y="769" width="1" height="62" /><!-- RIGHT -->
+		<texture id="ui_inv_item_selector_lb" x="0" y="831" width="1" height="1" /><!-- BOTTOM LEFT -->
+		<texture id="ui_inv_item_selector_b" x="1" y="831" width="62" height="1" /><!-- BOTTOM -->
+		<texture id="ui_inv_item_selector_rb" x="63" y="831" width="1" height="1" /><!-- BOTTOM RIGHT -->
+		
+		<texture id="ui_inv_item_selector_sec_lt" x="64" y="768" width="1" height="1" />
+		<texture id="ui_inv_item_selector_sec_t" x="65" y="768" width="62" height="1" />
+		<texture id="ui_inv_item_selector_sec_rt" x="127" y="768" width="1" height="1" />
+		<texture id="ui_inv_item_selector_sec_l" x="64" y="769" width="1" height="62" />
+		<texture id="ui_inv_item_selector_sec_back" x="65" y="769" width="62" height="62" />
+		<texture id="ui_inv_item_selector_sec_r" x="127" y="769" width="1" height="62" />
+		<texture id="ui_inv_item_selector_sec_lb" x="64" y="831" width="1" height="1" />
+		<texture id="ui_inv_item_selector_sec_b" x="65" y="831" width="62" height="1" />
+		<texture id="ui_inv_item_selector_sec_rb" x="127" y="831" width="1" height="1" />
+		
+		<texture id="ui_inv_item_selector_tri_lt" x="128" y="768" width="1" height="1" /><!-- TOP LEFT -->
+		<texture id="ui_inv_item_selector_tri_t" x="129" y="768" width="62" height="1" /><!-- TOP -->
+		<texture id="ui_inv_item_selector_tri_rt" x="191" y="768" width="1" height="1" /><!-- TOP RIGHT -->
+		<texture id="ui_inv_item_selector_tri_l" x="128" y="769" width="1" height="62" /><!-- LEFT -->
+		<texture id="ui_inv_item_selector_tri_back" x="129" y="769" width="62" height="62" /><!-- CENTER -->
+		<texture id="ui_inv_item_selector_tri_r" x="191" y="769" width="1" height="62" /><!-- RIGHT -->
+		<texture id="ui_inv_item_selector_tri_lb" x="128" y="831" width="1" height="1" /><!-- BOTTOM LEFT -->
+		<texture id="ui_inv_item_selector_tri_b" x="129" y="831" width="62" height="1" /><!-- BOTTOM -->
+		<texture id="ui_inv_item_selector_tri_rb" x="191" y="831" width="1" height="1" /><!-- BOTTOM RIGHT -->
+		
+		<texture id="ui_opt_arrow_left_e" x="158" y="844" width="90" height="90" />
+		<texture id="ui_opt_arrow_left_h" x="158" y="934" width="90" height="90" />
+		<texture id="ui_opt_arrow_right_e" x="248" y="844" width="90" height="90" />
+		<texture id="ui_opt_arrow_right_h" x="248" y="934" width="90" height="90" />
+
+	</file>
+</w>
