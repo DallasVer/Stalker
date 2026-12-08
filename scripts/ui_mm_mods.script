@@ -1,0 +1,149 @@
+class "mods_dialog" (CUIScriptWnd)
+
+function mods_dialog:__init() super()
+	self.mm_is_controller = main_menu.in_controller_mode()
+    self:InitControls()
+    self:InitCallBacks()
+end
+
+function mods_dialog:__finalize()
+	if self.mm_is_controller then
+	action_repeaters():UnregisterOwner(self)
+	end
+end
+
+function mods_dialog:InitControls()
+
+	self.focusList = {}
+	self.challenges_elements = {}
+
+	self:SetWndRect				(Frect():set(0,0,1024,768))
+	self:Enable					(true)
+
+	local xml					= CScriptXmlInit()
+	xml:ParseFile				("ui_mm_mods.xml")
+
+	self.xml = xml
+	
+	if self.mm_is_controller then
+		self.sndSwitch	= sound_object("interface\\console\\menu_switch")
+		self.sndSelect	= sound_object("interface\\console\\menu_select")
+		self.sndDecline	= sound_object("interface\\console\\menu_decline")
+	end
+	
+	-- MTB_Jakub_Jurek [JUD-589] 
+	local platform = get_platform_id()
+	if platform == platform_ids.PLATFORM_ORBIS or platform == platform_ids.PLATFORM_GDK then
+		xml:InitStatic("back_video_orbis", self)
+	elseif platform == platform_ids.PLATFORM_GDK_1440 then
+		xml:InitStatic("back_video_orbis", self)
+	elseif platform == platform_ids.PLATFORM_GDK_4K then
+		xml:InitStatic("back_video_orbis", self)
+	-- MTB_Jakub_Jurek [JUD-589] end
+	else
+		xml:InitStatic("back_video", self)
+		xml:InitStatic("background", self)
+		xml:InitStatic("rug_video", self)
+	end
+	
+	self.dialog = xml:InitStatic("main_dialog:dialog", self)
+	self.frame = xml:InitFrame("main_dialog:frame", self.dialog)
+
+	--self:onMenuOpen()
+
+	if not self.mm_is_controller then
+		self.code_btn = xml:Init3tButton		("main_dialog:btn_code", self)
+		self:Register				(self.code_btn, "button_code")
+		self.cancel_btn = xml:Init3tButton		("main_dialog:btn_cancel", self)
+		self:Register				(self.cancel_btn, "button_cancel")
+		self.accept_btn = xml:Init3tButton		("main_dialog:btn_accept", self)
+		self:Register				(self.accept_btn, "button_accept")
+	else
+		self.input_legend = xml:InitInputLegend("input_legend", self)
+	end
+	
+	if self.mm_is_controller then
+		self:UpdateInputLegend()
+	end
+
+	--if true then
+	--	self.termsDialog = ui_mm_mods_terms.mods_terms_dialog()
+	--	self.termsDialog.owner = self
+	--	self:AttachChild		(self.termsDialog)
+	--	self.termsDialog:ShowDialog(true)
+	--end
+
+	self.email_text = xml:InitStatic("main_dialog:email_text", 		self.frame)
+	self.code_text = xml:InitStatic("main_dialog:code_text", 		self.frame)
+
+	self.email = xml:InitEditBox("main_dialog:email", 		self.frame)
+	self:Register(self.email, "edit_email")
+
+	self.code = xml:InitEditBox("main_dialog:code", 		self.frame)
+	self:Register(self.code, "edit_code")
+end
+
+function mods_dialog:InitCallBacks()
+	XR_LOG("InitCallBacks")
+	self:AddCallback("button_cancel",			ui_events.BUTTON_CLICKED,             self.OnBtnCancel,	self)
+	self:AddCallback("button_accept",			ui_events.BUTTON_CLICKED,             self.OnBtnAccept,	self)
+	self:AddCallback("button_code",				ui_events.BUTTON_CLICKED,             self.OnBtnCode,	self)
+end
+
+function mods_dialog:UpdateInputLegend()
+	self.input_legend:ClearAll()
+	self.input_legend:AddItem('legend_ui_back', true)
+	self.input_legend:UpdateText()
+end
+
+function mods_dialog:OnBtnCancel()
+	XR_LOG("OnBtnCancel")
+
+	if self.mm_is_controller then
+		self.sndDecline:play(nil, 0.0, sound_object.s2d)
+	end
+	
+	self:GetHolder():start_stop_menu	(self.owner, true)
+	self:GetHolder():start_stop_menu	(self,true)
+	self.owner:Show						(true)
+end
+
+function mods_dialog:OnBtnAccept()
+	local email = self.email:GetText()
+
+	auth_email(email)
+end
+
+function mods_dialog:OnBtnCode()
+	local code = self.code:GetText()
+
+	auth_code(code)
+end
+
+function mods_dialog:OnKeyboard(dik, keyboard_action)
+
+	if keyboard_action == ui_events.WINDOW_KEY_PRESSED then
+		if not self.mm_is_controller then
+			if dik == DIK_keys.DIK_ESCAPE then
+				self:OnBtnCancel() 
+				return true
+			end
+		else
+			if is_binded(key_bindings.kUI_BACK, dik) then
+				self:OnBtnCancel() 
+				return true
+			end
+		end
+	end
+
+	return CUIScriptWnd.OnKeyboard(self,dik,keyboard_action)
+end
+
+function mods_dialog:OnKeyboardHold(dik)
+
+	if self.mm_is_controller then
+		
+	end
+
+	return CUIScriptWnd.OnKeyboardHold(self,dik)
+end

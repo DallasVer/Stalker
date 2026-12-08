@@ -1,0 +1,130 @@
+class "opt_sound" (CUIWindow)
+
+local ColorDisabled = {[0] = 255, [1] = 75, [2] = 75, [3] = 75}
+local ColorEnabled = {[0] = 255, [1] = 240, [2] = 217, [3] = 182}
+local bOldState = true
+
+function opt_sound:__init() super()
+	self.mm_is_controller = main_menu.in_controller_mode()
+end
+
+function opt_sound:__finalize()
+
+end
+
+-- //MTB_Jakub_Jurek [JUD-72] multiline main menu scaling
+function lines_count(obj)
+	textObj = obj:TextControl()
+	textObj:SetWndSize( obj:GetWidth() ,obj:GetHeight())
+	local lineCount = textObj:GetLinesCount()
+	return lineCount
+end
+
+function opt_sound:max_lines_count()
+	local multiline = 1
+	for index, elem in ipairs(self.focusList) do
+		multiline =  math.max(multiline, lines_count(elem[1]))
+	end
+	return multiline
+end
+
+function adjust_to_offset(obj, offset)
+	local pos = obj:GetWndPos()
+	pos.y = pos.y + offset
+	obj:SetWndPos(pos)
+end 
+
+function opt_sound:adjust_position(offsetIncrement)
+	local offset = 0
+	for index, elem in ipairs(self.focusList) do
+		offset = offset + offsetIncrement
+		adjust_to_offset(elem[1],offset)
+		adjust_to_offset(elem[2],offset)
+	end
+end 
+-- //end MTB_Jakub_Jurek [JUD-72] multiline main menu scaling
+
+function opt_sound:InitControls(x, y, xml, handler)  -- //MTB_Jakub_Jurek [JUD-72] multiline main menu scaling| changed order of initialization to as seen on screen, its nessecery for scaling to work correctly
+	self.forceUpdate = true
+
+	self:Init(x,y, 738, 416)
+	self:SetAutoDelete(true)
+
+	self.focusList = {}
+	local caption, element, platformStr
+	
+	self.bk = xml:InitFrame("frame", self)
+
+
+	if is_gaming_console() then
+		platformStr = "tab_sound_console"
+	else
+		platformStr = "tab_sound"
+	end
+
+	caption = xml:InitStatic		(platformStr..":cap_mastervolume",		self)
+	element = xml:InitTrackBar		(platformStr..":track_mastervolume",self)
+	table.insert(self.focusList, {caption, element} )
+
+	caption =  xml:InitStatic		(platformStr..":cap_musicvolume",			self)
+	element = xml:InitTrackBar		(platformStr..":track_musicvolume",	self)
+	table.insert(self.focusList, {caption, element} )
+
+	if not is_gaming_console() then
+
+		-- caption = xml:InitStatic				("tab_sound:cap_snd_device",		self)
+		-- element = xml:InitComboBox				("tab_sound:list_snd_device",	self)
+		-- table.insert(self.focusList, {caption, element} )
+
+		-- if get_platform_id() == platform_ids.PLATFORM_WIN64 then
+			-- caption = xml:InitStatic("tab_sound:cap_check_eax",			self)
+			-- element = xml:InitCheck ("tab_sound:check_eax",				self)
+			-- table.insert(self.focusList, {caption, element} )
+		-- end
+	end
+	
+	-- mtb-tomasz.tkaczuk controller speaker settings
+	if get_platform_id() == platform_ids.PLATFORM_ORBIS or get_platform_id() == platform_ids.PLATFORM_PROSPERO or get_platform_id() == platform_ids.PLATFORM_WIN64 then
+		caption = xml:InitStatic		(platformStr..":cap_cspk",		self)
+		element = xml:InitCheck			(platformStr..":check_cspk",	self)
+		self.check_cspk = {}
+		self.check_cspk.element = element
+		self.check_cspk.caption = caption
+		table.insert(self.focusList, {caption, element, self.check_cspk} )
+		caption = xml:InitStatic		(platformStr..":cap_cspk_vol",	self)
+		element = xml:InitTrackBar		(platformStr..":track_cspk_vol",self)
+		self.track_cspk_vol = {}
+		self.track_cspk_vol.element = element
+		self.track_cspk_vol.caption = caption
+		table.insert(self.focusList, {caption, element, self.track_cspk_vol} )
+	end
+	-- mtb-tomasz.tkaczuk controller speaker settings end
+
+	-- OLD COMMENTED OPTIONS
+	--	xml:InitStatic("tab_sound:cap_sfxvolume",		self)
+	--	xml:InitStatic("tab_sound:cap_voicevolume",		self)
+	--	xml:InitStatic("tab_sound:cap_soundquality",		self)	
+
+end
+
+function opt_sound:update_controller_speaker()
+	if get_platform_id() == platform_ids.PLATFORM_ORBIS or get_platform_id() == platform_ids.PLATFORM_PROSPERO or get_platform_id() == platform_ids.PLATFORM_WIN64 then
+		local state = self.check_cspk.element:GetCheck()
+
+		if state == bOldState and not self.forceUpdate then
+			return
+		end
+
+		self.track_cspk_vol.hidden = not state
+		self.track_cspk_vol.element:SetVisible(state)
+
+		if state then
+			self.track_cspk_vol.caption:SetTextColor(ColorEnabled[0], ColorEnabled[1], ColorEnabled[2], ColorEnabled[3])
+		else
+			self.track_cspk_vol.caption:SetTextColor(ColorDisabled[0], ColorDisabled[1], ColorDisabled[2], ColorDisabled[3])
+		end
+
+		bOldState = state
+		self.forceUpdate = false
+	end
+end

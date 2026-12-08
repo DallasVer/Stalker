@@ -1,0 +1,405 @@
+class "modio_load_order_dialog" (CUIScriptWnd)
+
+local selColor = GetARGB(255,72,191,25)
+local editColor = GetARGB(255,191,119,25)
+local defaulColor = GetARGB(255,170,170,170)
+
+local selectedIdx = 1
+
+function modio_load_order_dialog:__init(owner) super()
+	self.mm_is_controller = main_menu.in_controller_mode()
+	self.owner = owner
+    self:InitControls()
+    self:InitCallBacks()
+
+	if self.mm_is_controller then
+	 action_repeaters():Register(self, key_bindings.kUI_UP, 0, 0)
+	 action_repeaters():Register(self, key_bindings.kUI_DOWN, 0, 0)
+	end
+
+	if self.mm_is_controller then
+		self:selectElement(selectedIdx,self.curColor)
+	end
+end
+
+function modio_load_order_dialog:__finalize()
+	if self.mm_is_controller then
+	action_repeaters():UnregisterOwner(self)
+	end
+end
+
+function get_text_height(obj)
+	textObj = obj:TextControl()
+	textObj:SetWndSize( obj:GetWidth() ,obj:GetHeight())
+	local h = textObj:GetVisibleHeight()
+	return h
+end
+
+
+function split(strIn, sep)
+	local t = {}
+	for str in string.gmatch(strIn, "([^"..sep.."]+)") do
+		if str ~= "" then
+			table.insert(t, str)
+		end
+	end
+	return t
+end
+
+function modio_load_order_dialog:refreshList()
+	self.scroll:Clear()
+	for k,v in pairs(self.modList) do
+		v[4]:TextControl():SetText(tostring(v[5]))
+		self.scroll:AddWindow(v[1],false)
+	end
+	self.scroll:ForceUpdate()
+end
+
+function modio_load_order_dialog:sortModList()
+	table.sort(self.modList,function (a,b)
+		return a[5] < b[5]
+	end)
+	self:refreshList()
+end
+
+
+function modio_load_order_dialog:AddModElem(name,id, order)
+	local modElem = self.xml:InitStatic("main_dialog:dialog:mod_elem_template", self.scroll)
+	modElem:SetAutoDelete(false)
+	self.xml:InitFrame("main_dialog:dialog:mod_elem_template:name_frame", modElem):SetAutoDelete(false)
+	local eName = self.xml:InitStatic("main_dialog:dialog:mod_elem_template:name_text", modElem)
+	eName:SetAutoDelete(false)
+	self.xml:InitFrame("main_dialog:dialog:mod_elem_template:id_frame", modElem):SetAutoDelete(false)
+	local eId = self.xml:InitStatic("main_dialog:dialog:mod_elem_template:id_text", modElem)
+	eId:SetAutoDelete(false)
+	self.xml:InitFrame("main_dialog:dialog:mod_elem_template:order_frame", modElem):SetAutoDelete(false)
+	local eOrder = self.xml:InitStatic("main_dialog:dialog:mod_elem_template:order_text", modElem)
+	eOrder:SetAutoDelete(false)
+
+	eName:TextControl():SetText(name)
+	eId:TextControl():SetText(id)
+	eOrder:TextControl():SetText(tostring(order))
+
+	table.insert(self.modList, {modElem, eName, eId, eOrder ,order, id})
+	if not self.mm_is_controller then
+		
+		local tabElem = self.modList[#self.modList]
+		local name = tostring(id + math.random())
+		self:Register(modElem, name)
+		self:AddCallback(name,			ui_events.BUTTON_CLICKED,	function ()
+			self:selectElement(tabElem[5],selColor)
+			if self.curEditSelElem == -1 then
+				self.curEditSelElem = tabElem[5]
+			else
+				self:Swap(tabElem[5],self.curEditSelElem)
+				self:UnselectAllElement()
+				self.curEditSelElem = -1
+			end
+		end, self)
+	end
+end
+
+function modio_load_order_dialog:UpdateModList()
+	self.editMode = false
+	self.curColor = selColor
+
+	local list = get_mods_list()
+	for k in pairs (self.modList) do
+		self.modList[k][1]:SetAutoDelete(true)
+		self.modList[k] = nil 
+	end
+
+	self.modlist = {}
+	local mod_list = split(list,";")
+
+	if #mod_list > 0 then
+		for k,v in pairs(mod_list) do
+			print(tostring(k).." "..tostring(v))
+
+			local name = get_mod_name(tonumber(v))
+			if (name ~= "") then
+				self:AddModElem(name, v, k)
+			end
+		end
+	end
+	self:refreshList()
+	if self.mm_is_controller then
+		self:selectElement(selectedIdx,self.curColor)
+	end
+end
+
+function modio_load_order_dialog:InitControls()
+
+	self:SetWndRect				(Frect():set(0,0,1024,768))
+	self:Enable					(true)
+	self:SetWindowName			("modio load order wnd")
+	local xml					= CScriptXmlInit()
+	xml:ParseFile				("ui_modio_load_order.xml")
+
+	self.xml = xml
+	self.modList = {}
+	self.editMode = false
+	self.curColor = selColor
+
+	self.curEditSelElem = -1
+
+	if self.mm_is_controller then
+		self.sndSwitch	= sound_object("interface\\console\\menu_switch")
+		self.sndSelect	= sound_object("interface\\console\\menu_select")
+		self.sndDecline	= sound_object("interface\\console\\menu_decline")
+	end
+
+	self.dialog	= xml:InitStatic("main_dialog:dialog", self)
+	self.frame = xml:InitFrame("main_dialog:dialog:frame", self.dialog)
+
+	self.input_legend = xml:InitInputLegend("main_dialog:input_legend", self)
+
+	local title = xml:InitStatic("main_dialog:dialog:cap_title", self.dialog)
+	xml:InitStatic("main_dialog:dialog:order_lable", self.dialog)
+	xml:InitStatic("main_dialog:dialog:name_lable", self.dialog)
+	xml:InitStatic("main_dialog:dialog:id_lable", self.dialog)
+
+	local w = self.dialog:GetWidth()
+	local h = self.dialog:GetHeight()
+	self.dialog:SetWndPos(vector2():set((1024 - w) /2, (768 - h) /2))
+
+	self.scroll	= xml:InitScrollView("main_dialog:dialog:scroll_v", self.dialog	)
+
+	-- self:AddModElem("Mod name 1", 123, 1)
+	-- self:AddModElem("Mod name 2", 1213, 2)
+	-- self:AddModElem("Mod name 3", 135,3)
+	-- self:AddModElem("Mod name 4", 87, 4)
+	-- self:AddModElem("Mod name 6", 5123,5)
+	-- self:AddModElem("Mod name 7", 07,6)
+	-- self:AddModElem("Mod name 8", 353,7)
+	-- self:AddModElem("Mod name 9", 42, 8)
+	-- self:AddModElem("Mod name 10", 43, 9)
+	-- self:AddModElem("Mod name 11", 12, 10)
+	-- self:AddModElem("Mod name 12", 13, 11)
+	-- self:sortModList()
+	-- self.scroll:ForceUpdate()
+
+
+	if not self.mm_is_controller then
+		self.btnAccept = xml:Init3tButton("main_dialog:dialog:btn_accept_pc", self)
+		self.btnDecline = xml:Init3tButton("main_dialog:dialog:btn_decline_pc", self)
+	else
+		self.btnAccept = xml:Init3tButton("main_dialog:dialog:btn_accept", self)
+		self.btnDecline = xml:Init3tButton("main_dialog:dialog:btn_decline", self)
+	end
+
+	self.btnAccept:SetWndPos(vector2():set((1024 - w) /2 + self.btnAccept:GetWndPos().x, (768 + h) /2 - 14))
+	self.btnDecline:SetWndPos(vector2():set((1024 - w) /2 + self.btnDecline:GetWndPos().x, (768 + h) /2 - 14))
+
+	self:Register(self.btnAccept, "btn_accept")
+	self:Register(self.btnDecline, "btn_decline")
+end
+
+function modio_load_order_dialog:InitCallBacks()
+	self:AddCallback("btn_accept",			ui_events.BUTTON_CLICKED,	self.OnBtnAccept,			self)
+	self:AddCallback("btn_decline",			ui_events.BUTTON_CLICKED,	self.OnBtnDecline,			self)
+end
+
+function modio_load_order_dialog:getModListStringInOrder()
+	local s = ""
+	for k,v in pairs(self.modList) do
+		s = s..tostring(v[6])..";"
+	end
+	return s
+end
+function modio_load_order_dialog:OnBtnAccept()
+
+	if self.mm_is_controller then
+		self.sndDecline:play(nil, 0.0, sound_object.s2d)
+	end
+	self.owner.shniaga:SetVisibleMagnifier(true)
+	self:HideDialog()
+	self.owner:ShowInputLegend(true)
+
+	local console = get_console()
+	console:execute("save_mode_order "..self:getModListStringInOrder())
+	console:execute("cfg_save")
+
+end
+
+function modio_load_order_dialog:OnBtnDecline()
+
+	if self.mm_is_controller then
+		self.sndDecline:play(nil, 0.0, sound_object.s2d)
+	end
+	self.owner.shniaga:SetVisibleMagnifier(true)
+	self:HideDialog()
+	self.owner:ShowInputLegend(true)
+
+end
+
+
+function modio_load_order_dialog:OnKeyboard(dik, keyboard_action)
+	if keyboard_action == ui_events.WINDOW_KEY_PRESSED then
+		if self.mm_is_controller then
+			if is_binded(key_bindings.kUI_ACCEPT, dik) then
+				self:OnBtnAccept()
+				return true
+			elseif is_binded(key_bindings.kUI_BACK, dik)  then
+				self:OnBtnDecline()
+				return true
+			elseif is_binded(key_bindings.kUI_ACTION_2, dik) then
+				if self.editMode then
+					self.editMode = false
+					self.curColor = selColor
+				else
+					self.editMode = true
+					self.curColor = editColor
+				end
+				self:selectElement(selectedIdx,self.curColor)
+				return true
+			elseif is_binded(key_bindings.kUI_LEFT, dik)  then
+				return true
+			elseif is_binded(key_bindings.kUI_RIGHT, dik)  then
+				return true
+			elseif is_binded(key_bindings.kUI_DOWN, dik) then
+				if not any_binded_key_for_action_pressed_c(key_bindings.kUI_UP) then
+					self:OnElementChangeSelection(1, true)
+				end
+				action_repeaters():SetActionStarted(self, key_bindings.kUI_DOWN)
+				return true
+			
+			elseif is_binded(key_bindings.kUI_UP, dik) then
+				if not any_binded_key_for_action_pressed_c(key_bindings.kUI_DOWN) then
+					self:OnElementChangeSelection(-1, true)
+				end
+				action_repeaters():SetActionStarted(self, key_bindings.kUI_UP)
+				return true
+			end
+		else
+			if dik == DIK_keys.DIK_ESCAPE then
+				self:OnBtnDecline()
+				return true
+			end
+			return true
+		end
+	end
+
+	return CUIScriptWnd.OnKeyboard(self,dik,keyboard_action)
+end
+
+function modio_load_order_dialog:OnKeyboardHold(dik)
+	if self.mm_is_controller then
+		if is_binded(key_bindings.kUI_DOWN, dik) then
+			if action_repeaters():CanRepeatActionNow(self, key_bindings.kUI_DOWN) 
+			and not any_binded_key_for_action_pressed_c(key_bindings.kUI_UP) then
+				self:OnElementChangeSelection(1, false)
+			end
+			return true
+		
+		elseif is_binded(key_bindings.kUI_UP, dik) then
+			if action_repeaters():CanRepeatActionNow(self, key_bindings.kUI_UP) 
+			and not any_binded_key_for_action_pressed_c(key_bindings.kUI_DOWN) then
+				self:OnElementChangeSelection(-1, false) 
+			end
+			return true
+		
+		end
+	end
+
+	return CUIScriptWnd.OnKeyboardHold(self, dik)
+end
+
+function modio_load_order_dialog:Swap(Pos1, Pos2)
+    local tmp = self.modList[Pos1]
+    self.modList[Pos1] = self.modList[Pos2]
+    self.modList[Pos2] = tmp
+
+    local tmpOrd = self.modList[Pos1][5]
+    self.modList[Pos1][5] = self.modList[Pos2][5]
+    self.modList[Pos2][5] = tmpOrd
+
+	self:refreshList()
+end
+
+function modio_load_order_dialog:OnElementChangeSelection(offset, loop)
+
+	local eltCount = #self.modList
+	local newFocusIndex = selectedIdx + offset
+
+	if eltCount == 0 then
+		return false
+	end
+
+	if newFocusIndex > eltCount then
+		if loop then
+			newFocusIndex = 1
+		else 
+			return false
+		end
+	elseif newFocusIndex < 1 then
+		if loop then
+			newFocusIndex = eltCount
+		else
+			return false
+		end
+	end
+	
+	if self.editMode then
+		self:Swap(selectedIdx,newFocusIndex)
+	end
+
+
+	if self.mm_is_controller then
+		self.sndSwitch:play(nil, 0.0, sound_object.s2d)
+	end
+	
+	self:selectElement(newFocusIndex,self.curColor)
+	
+	local elementParent = self.modList[newFocusIndex][1]
+			
+	local scroll = self.scroll
+	local lpos = scroll:GetMinScrollPos()
+	local rpos = scroll:GetMaxScrollPos()
+	local lrdif = (rpos - lpos)
+	
+	local ratio = elementParent:GetWndPos().y / self.scroll:GetPadSize().y
+	
+	local spos = lpos + lrdif * ratio - lrdif * (3 / eltCount)
+	self.scroll:SetScrollPos(spos)
+
+	return true
+end
+
+function modio_load_order_dialog:selectElement(index,color)
+	if index > 0 and index <= #self.modList then
+		self.modList[selectedIdx][2]:TextControl():SetTextColor(defaulColor)
+		self.modList[selectedIdx][3]:TextControl():SetTextColor(defaulColor)
+		self.modList[selectedIdx][4]:TextControl():SetTextColor(defaulColor)
+		self.modList[index][2]:TextControl():SetTextColor(color)
+		self.modList[index][3]:TextControl():SetTextColor(color)
+		self.modList[index][4]:TextControl():SetTextColor(color)
+		selectedIdx = index
+	end
+end
+
+function modio_load_order_dialog:UnselectAllElement()
+	for k,v in pairs(self.modList) do
+		v[2]:TextControl():SetTextColor(defaulColor)
+		v[3]:TextControl():SetTextColor(defaulColor)
+		v[4]:TextControl():SetTextColor(defaulColor)
+	end
+end
+
+-- function modio_load_order_dialog:Update()
+	-- CUIScriptWnd.Update(self)
+
+-- end
+
+function modio_load_order_dialog:UpdateInputLegend()
+	self.owner:ShowInputLegend(false)
+	self.input_legend:ClearAll()
+
+	if self.mm_is_controller then
+		self.input_legend:AddItem('legend_ui_modio_edit_order', true)
+	else
+		self.input_legend:AddItem('legend_ui_modio_edit_order_pc', true)
+	end
+	
+	self.input_legend:UpdateText()
+end

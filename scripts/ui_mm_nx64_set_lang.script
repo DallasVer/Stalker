@@ -1,0 +1,111 @@
+class "nx64_set_lang" (CUIScriptWnd)
+
+function nx64_set_lang:__init() super()
+    self:InitControls()
+    self:InitCallBacks()
+end
+
+function nx64_set_lang:__finalize()
+	action_repeaters():UnregisterOwner(self)
+end
+
+function nx64_set_lang:InitControls()
+	self:SetWndRect				(Frect():set(0,0,1024,768))
+	self:Enable					(true)
+
+	local xml					= CScriptXmlInit()
+	xml:ParseFile				("ui_mm_nx64_set_lang.xml")
+
+	self.xml = xml
+	
+	self.sndSwitch	= sound_object("interface\\console\\menu_switch")
+	self.sndSelect	= sound_object("interface\\console\\menu_select")
+	self.sndDecline	= sound_object("interface\\console\\menu_decline")
+
+	self.bg = xml:InitStatic("main_dialog:background", self)
+	self.window = xml:InitStatic("main_dialog:dialog", self)
+
+	local title = xml:InitStatic("main_dialog:dialog:cap_title", self.window)
+
+	local langTitle = xml:InitStatic("main_dialog:dialog:cap_language", self.window)
+	self.lang = xml:InitComboBox("main_dialog:dialog:list_language", self.window)
+
+	self.btnAccept = xml:Init3tButton("main_dialog:dialog:btn_accept", self.window)
+	self:Register(self.btnAccept, "btn_accept")
+
+	local opt = COptionsManager()
+
+	opt:SetCurrentValues("mm_opt_gameplay")
+	opt:SaveBackupValues("mm_opt_gameplay")
+end
+
+function nx64_set_lang:InitCallBacks()
+	self:AddCallback("btn_accept",			ui_events.BUTTON_CLICKED,	self.OnBtnAccept,			self)
+	self:Register(self.btnAccept, "btn_accept")
+end
+
+function nx64_set_lang:OnBtnAccept()
+	LangHasBeenChosen(self.lang:GetItemIDX())
+
+	self.sndDecline:play(nil, 0.0, sound_object.s2d)
+	self:HideDialog()
+
+	local opt		= COptionsManager()
+	local console	= get_console()
+
+	opt:SaveValues("mm_opt_gameplay")
+	console:execute("cfg_save")
+	console:execute("main_menu off")
+end
+
+function nx64_set_lang:OnKeyboard(dik, keyboard_action)
+	if keyboard_action == ui_events.WINDOW_KEY_PRESSED then
+		if is_binded(key_bindings.kUI_ACCEPT, dik) then
+			self:OnBtnAccept()
+			return true
+		elseif is_binded(key_bindings.kUI_LEFT, dik)  then
+			self:OnLangChange(true)
+			return true
+		elseif is_binded(key_bindings.kUI_RIGHT, dik)  then
+			self:OnLangChange(false)
+			return true
+		end
+	end
+
+	return CUIScriptWnd.OnKeyboard(self,dik,keyboard_action)
+end
+
+function nx64_set_lang:OnKeyboardHold(dik)
+	if is_binded(key_bindings.kUI_DOWN, dik) then
+		return true
+		
+	elseif is_binded(key_bindings.kUI_UP, dik) then
+		return true
+		
+	end
+
+	return CUIScriptWnd.OnKeyboardHold(self, dik)
+end
+
+function nx64_set_lang:OnLangChange(left)
+	local size = self.lang:GetSize()
+	if size == 0 then return end
+
+	local idx = self.lang:GetItemIDX()
+	if idx == index_for_not_found then idx = 0
+	elseif not left then
+		idx = idx + 1
+		if idx >= size then
+			idx = 0
+		end
+		self.sndDecline:play(nil, 0.0, sound_object.s2d)
+	else
+		idx = idx - 1
+		if idx < 0 then
+			idx = size-1
+		end
+		self.sndDecline:play(nil, 0.0, sound_object.s2d)
+	end
+
+	self.lang:SetItemIDX(idx)
+end

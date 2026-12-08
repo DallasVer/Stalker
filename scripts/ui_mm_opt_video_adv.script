@@ -1,0 +1,249 @@
+class "opt_video_adv" (CUIWindow)
+
+local ColorDisabled = {[0] = 255, [1] = 75, [2] = 75, [3] = 75}
+local ColorEnabled = nil
+local bOldState = true
+
+function opt_video_adv:__init() super()
+	self.mm_is_controller = main_menu.in_controller_mode()
+end
+
+function opt_video_adv:__finalize()
+end
+
+function only_2_mode(ctrl, _id)
+-- //@MTB-bartlomiej.kumor: always enable (from  _id==2)
+	local bEnabled	= true
+	ctrl:Enable		(bEnabled)
+end
+
+function only_12_mode(ctrl, _id)
+-- //@MTB-bartlomiej.kumor: always enable (from  _id==1 or _id==2)
+	local bEnabled	= true
+	ctrl:Enable		(bEnabled)
+end
+
+-- //MTB_Jakub_Jurek [JUD-72] multiline main menu scaling
+function adjust_to_offset(obj, offset)
+	local width = obj:GetWidth()
+	local height = obj:GetHeight() + offset
+	obj:SetWndSize(vector2():set(width,height))
+end 
+
+function opt_video_adv:adjust_position(offsetIncrement)
+	for index, elem in ipairs(self.focusList) do
+		adjust_to_offset(elem[1]:GetParent(),offsetIncrement)
+	end
+	self.scroll_v:ForceUpdate()
+end 
+-- //end MTB_Jakub_Jurek [JUD-72] multiline main menu scaling
+
+
+function opt_video_adv:InitControls(x, y, xml, handler)
+	self.forceUpdate = false
+	local ctl
+	local _st
+	local caption
+	local btn
+	
+	self.focusList = {}
+
+	self:Init									(x,y, 738, 416)
+	self:SetAutoDelete							(true)
+	
+	self.bk			= xml:InitFrame				("frame_videoadv", self)
+	self.scroll_v	= xml:InitScrollView		("video_adv:scroll_v", self)
+
+	-- MTB-Damian.Romanik [JP2-444] Start: Hidden motion blur on NX64
+	if get_platform_id() ~= platform_ids.PLATFORM_NX64 then
+		_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+		caption			= xml:InitStatic			("video_adv:cap_mblur_pwr",				_st)
+		ctl				= xml:InitTrackBar			("video_adv:track_mblur_pwr",			_st)
+		table.insert(self.focusList, {caption, ctl} )
+	end
+	-- MTB-Damian.Romanik [JP2-444] End: Hidden motion blur on NX64
+
+	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+	caption			= xml:InitStatic			("video_adv:cap_vis_dist",				_st)
+	ctl				= xml:InitTrackBar			("video_adv:track_vis_dist",			_st)
+	table.insert(self.focusList, {caption, ctl} )
+
+	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+	caption			= xml:InitStatic			("video_adv:cap_geometry_lod",			_st)
+	ctl				= xml:InitTrackBar			("video_adv:track_geometry_lod",		_st)
+	table.insert(self.focusList, {caption, ctl} )
+
+	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+	caption			= xml:InitStatic			("video_adv:cap_detail_density",		_st)
+	ctl				= xml:InitTrackBar			("video_adv:track_detail_density",		_st)
+	table.insert(self.focusList, {caption, ctl} )
+
+	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+	caption			= xml:InitStatic			("video_adv:cap_texture_lod",			_st)
+	ctl				= xml:InitTrackBar			("video_adv:track_texture_lod",			_st)
+	table.insert(self.focusList, {caption, ctl} )
+
+	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+	caption			= xml:InitStatic			("video_adv:cap_aniso",					_st)
+	ctl				= xml:InitTrackBar			("video_adv:track_aniso",				_st)
+	table.insert(self.focusList, {caption, ctl} )
+
+-- mtb-bartlomiej.kunikowski Start: FXAA options reduced to on/off
+	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+	caption			= xml:InitStatic			("video_adv:cap_ssample",				_st)
+	ctl				= xml:InitCheck				("video_adv:check_fxaa",				_st)
+	table.insert(self.focusList, {caption, ctl} )
+-- mtb-bartlomiej.kunikowski End
+
+	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+	caption			= xml:InitStatic			("video_adv:cap_r2_sun",				_st)
+	ctl			= xml:InitCheck					("video_adv:check_r2_sun",				_st)
+	table.insert(self.focusList, {caption, ctl} )
+	handler.m_preconditions[ctl]		= only_2_mode
+	
+	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+	caption			= xml:InitStatic			("video_adv:cap_r2_sun_details",		_st)
+	ctl			= xml:InitCheck		("video_adv:check_r2_sun_details",		_st)
+	table.insert(self.focusList, {caption, ctl} )
+	handler.m_preconditions[ctl]		= only_2_mode
+
+	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+	caption			= xml:InitStatic			("video_adv:cap_light_distance",		_st)
+	ctl				= xml:InitTrackBar			("video_adv:track_light_distance",		_st)
+	table.insert(self.focusList, {caption, ctl} )
+	handler.m_preconditions[ctl]		= only_12_mode
+
+	_st											= xml:InitStatic						("video_adv:templ_item",				self.scroll_v)
+	caption			= xml:InitStatic			("video_adv:cap_npc_torch",				_st)
+	ctl				= xml:InitCheck				("video_adv:check_npc_torch",			_st)
+	table.insert(self.focusList, {caption, ctl} )
+
+	_st				= xml:InitStatic			("video_adv:templ_item",				self.scroll_v)
+	caption			= xml:InitStatic			("video_adv:cap_particles_distance",	_st)
+	ctl				= xml:InitTrackBar			("video_adv:track_particles_distance",	_st)
+	table.insert(self.focusList, {caption, ctl} )
+	handler.m_preconditions[ctl]		= only_12_mode
+
+	_st = xml:InitStatic("video_adv:templ_item", self.scroll_v)
+	caption = xml:InitStatic("video_adv:cap_r3_dynamic_wet_surfaces", _st)
+	ctl = xml:InitCheck("video_adv:check_r3_dynamic_wet_surfaces", _st)
+	handler.m_preconditions[ctl] = only_12_mode
+	table.insert(self.focusList, {caption, ctl} )
+
+	_st = xml:InitStatic("video_adv:templ_item", self.scroll_v)
+	caption = xml:InitStatic("video_adv:cap_dof", _st)
+	ctl = xml:InitCheck("video_adv:check_dof", _st)
+	handler.m_preconditions[ctl] = only_25_and_more_mode
+	table.insert(self.focusList, {caption, ctl} )
+	
+	_st = xml:InitStatic("video_adv:templ_item", self.scroll_v)
+	if not self.mm_is_controller then
+		-- option group box in kbdmouse
+		_st:SetWndSize(vector2():set(_st:GetWidth(), 106))
+		caption = xml:InitStatic("video_adv:cap_ao", _st)
+		ctl = xml:InitTab("video_adv:radio_tab_ao_options", _st)
+		handler.tab_ao_opt = ctl
+		handler:Register(ctl, "tab_ao_opt")
+	elseif not is_gaming_console() then
+		caption = xml:InitStatic("video_adv:cap_ao_c", _st)
+		ctl = xml:InitComboBox("video_adv:combo_ao_options", _st)
+		handler.tab_ao_opt = ctl
+		handler:Register(ctl, "tab_ao_opt")
+	end
+	handler.m_preconditions[ctl] = only_25_and_more_mode
+	table.insert(self.focusList, {caption, ctl} )
+
+	_st = xml:InitStatic("video_adv:templ_item", self.scroll_v)
+	caption = xml:InitStatic("video_adv:cap_ssao", _st)
+	ctl = xml:InitComboBox("video_adv:combo_ssao", _st)
+	handler.combo_ssao = ctl
+	handler.m_preconditions[ctl] = only_25_and_more_mode
+	table.insert(self.focusList, {caption, ctl} )
+
+	if get_platform_id() == platform_ids.PLATFORM_WIN64 then
+		_st = xml:InitStatic("video_adv:templ_item", self.scroll_v)
+		caption = xml:InitStatic("video_adv:cap_r4_fsr", _st)
+		ctl = xml:InitComboBox("video_adv:combo_r4_fsr", _st)
+		self.fsr_enable = {caption,ctl,caption}
+		table.insert(self.focusList, self.fsr_enable )
+		
+		ColorEnabled = caption:GetTextColor()
+		
+		_st = xml:InitStatic("video_adv:templ_item", self.scroll_v)
+		caption = xml:InitStatic("video_adv:cap_r4_fsr_sharpen", _st)
+		ctl = xml:InitCheck("video_adv:check_r4_fsr_sharpen", _st)
+		self.fsr_sharpen = {caption,ctl,caption}
+		table.insert(self.focusList, self.fsr_sharpen)
+		
+		_st = xml:InitStatic("video_adv:templ_item", self.scroll_v)
+		caption = xml:InitStatic("video_adv:cap_r4_fsr_sharpness", _st)
+		ctl = xml:InitTrackBar("video_adv:track_r4_frs_sharpness", _st)
+		self.fsr_sharpness = {caption,ctl,caption}
+		table.insert(self.focusList, self.fsr_sharpness )
+		
+		_st = xml:InitStatic("video_adv:templ_item", self.scroll_v)
+		caption = xml:InitStatic("video_adv:cap_r4_fsr_frame_generation", _st)
+		ctl = xml:InitCheck("video_adv:check_r4_fsr_frame_generation", _st)
+		self.fsr_generation = {caption,ctl,caption}
+		table.insert(self.focusList, self.fsr_generation )
+		
+		_st = xml:InitStatic("video_adv:templ_item", self.scroll_v)
+		caption = xml:InitStatic("video_adv:cap_r4_upscale_quality", _st)
+		ctl = xml:InitComboBox("video_adv:combo_r4_upscale_quality", _st)
+		self.upscale_quality = {caption,ctl,caption}
+		table.insert(self.focusList, self.upscale_quality)
+	end
+
+	if not self.mm_is_controller then --MTB_Jakub_Jurek [JUD-289]
+		btn		= xml:Init3tButton					("video_adv:btn_to_simply",	self)	
+		handler:Register							(btn, "btn_simply_graphic")	
+	end
+end
+
+function opt_video_adv:update_fsr_settings()
+	if get_platform_id() == platform_ids.PLATFORM_WIN64 then
+		local state = self.fsr_enable[2]:CurrentID() == 1
+
+		if ColorEnabled == nil then
+			ColorEnabled = self.fsr_enable[1]:GetTextColor()
+		end
+
+		if state == bOldState and not self.forceUpdate then
+			return
+		end
+
+		local console			= get_console()	
+
+		self.fsr_sharpen[2]:SetVisible(state)
+		self.fsr_sharpen[3].hidden = not state
+		self.fsr_sharpness[2]:SetVisible(state)
+		self.fsr_sharpness[3].hidden = not state
+		self.fsr_generation[2]:SetVisible(state)
+		self.fsr_generation[3].hidden = not state
+		self.upscale_quality[2]:SetVisible(state)
+		self.upscale_quality[3].hidden = not state
+
+		if state then
+			console:execute			("mtb_render_jitter on")
+			console:execute			("mtb_render_velocity on")
+		
+			self.fsr_sharpen[1]:SetTextColor(ColorEnabled)
+			self.fsr_sharpness[1]:SetTextColor(ColorEnabled)
+			self.fsr_generation[1]:SetTextColor(ColorEnabled)
+			self.upscale_quality[1]:SetTextColor(ColorEnabled)
+		else
+			console:execute			("mtb_render_jitter off")
+			console:execute			("mtb_render_velocity off")
+			
+			self.fsr_sharpen[1]:SetTextColor(ColorDisabled[0], ColorDisabled[1], ColorDisabled[2], ColorDisabled[3])
+			self.fsr_sharpness[1]:SetTextColor(ColorDisabled[0], ColorDisabled[1], ColorDisabled[2], ColorDisabled[3])
+			self.fsr_generation[1]:SetTextColor(ColorDisabled[0], ColorDisabled[1], ColorDisabled[2], ColorDisabled[3])
+			self.upscale_quality[1]:SetTextColor(ColorDisabled[0], ColorDisabled[1], ColorDisabled[2], ColorDisabled[3])
+
+		end
+
+		bOldState = state
+		self.forceUpdate = false
+		self.scroll_v:ForceUpdate()
+	end
+end
